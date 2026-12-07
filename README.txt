@@ -25,6 +25,9 @@ HIGHLIGHTS
 - Complete Homey Flow Automation Suite
   Combines Homey's native thermostat Flow cards with a rich, capability-filtered suite of custom When, And, and Then cards — including HVAC operating state (Idle, Heating, Cooling, Lockout, Error), active equipment stage, fan running state, schedule period, Away/Commercial occupancy states, humidity outputs, maintenance alerts, IAQ changes, and atomic dual-setpoint Heat + Cool actions.
 
+- Voice Assistant Ready (Google Home & Amazon Alexa)
+  Uses Homey's standard thermostat and sensor device classes so Google Home and Amazon Alexa automatically support room temperature, humidity, target temperature, HVAC modes (Off, Heat, Cool, Auto), and remote Zone sensors through Homey's built-in integrations. Trigger advanced Venstar features like Away mode, Fan mode, or dual-setpoint presets by voice using Homey Favorite Flows.
+
 - Flexible & Secure Network Setup
   Pairs automatically via local network discovery (with rename-proof DHCP IP recovery) or manually by IP address/hostname across VLANs. Supports HTTP and self-signed HTTPS (with optional Legacy TLS compatibility for older firmware), HTTP Basic and Digest authentication, Screenlock PIN protection, and a built-in Repair screen to update IPs or credentials anytime.
 
