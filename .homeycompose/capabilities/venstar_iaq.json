@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Indoor Air Quality (IAQ)"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "min": 0,
+  "max": 500,
+  "step": 1,
+  "decimals": 0,
+  "icon": "/assets/icons/iaq.svg"
+}

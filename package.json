@@ -1,0 +1,16 @@
+{
+  "name": "com.arkienet.venstar",
+  "version": "1.0.0",
+  "description": "Local LAN control and multi-zone sensor monitoring for Venstar ColorTouch & Explorer Wi-Fi thermostats on Homey Pro.",
+  "main": "app.js",
+  "author": "Wendell Brown",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "homey app build",
+    "validate": "homey app validate --level publish"
+  }
+}

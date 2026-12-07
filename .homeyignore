@@ -1,0 +1,9 @@
+test/
+docs/
+concepts_brief.md
+*.md
+.git/
+.gitignore
+.vscode/
+.env
+*.log

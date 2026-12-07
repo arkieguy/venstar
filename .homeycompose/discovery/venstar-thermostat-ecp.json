@@ -1,0 +1,18 @@
+{
+  "type": "ssdp",
+  "ssdp": {
+    "search": "venstar:thermostat:ecp"
+  },
+  "id": "{{headers.usn}}",
+  "conditions": [
+    [
+      {
+        "field": "headers.st",
+        "match": {
+          "type": "string",
+          "value": "venstar:thermostat:ecp"
+        }
+      }
+    ]
+  ]
+}

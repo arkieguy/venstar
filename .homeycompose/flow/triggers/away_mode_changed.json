@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Away mode changed"
+  },
+  "tokens": [
+    {
+      "name": "away",
+      "type": "boolean",
+      "title": {
+        "en": "Away"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_away"
+    }
+  ]
+}

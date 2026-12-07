@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Fan Running"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Fan started running"
+  },
+  "insightsTitleFalse": {
+    "en": "Fan stopped running"
+  },
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/fan_state.svg"
+}

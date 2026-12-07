@@ -1,0 +1,169 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    .venstar-list { list-style: none; padding: 0; margin: 16px 0; }
+    .venstar-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; margin-bottom: 10px;
+      border: 1px solid var(--homey-color-mono-200, #ddd);
+      border-radius: var(--homey-border-radius-default, 8px);
+      cursor: pointer;
+    }
+    .venstar-item.selected {
+      border-color: var(--homey-color-blue-500, #005A9C);
+      background: rgba(0, 90, 156, 0.08);
+    }
+    .venstar-meta { font-size: 13px; opacity: 0.75; margin-top: 2px; }
+    .venstar-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .venstar-empty { padding: 16px; text-align: center; opacity: 0.75; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title" data-i18n="pair.discover.title">Discover Venstar Thermostats</h1>
+    <p class="homey-subtitle" data-i18n="pair.discover.subtitle">
+      Ensure Local API is enabled on your thermostat (Menu &gt; Wi-Fi &gt; Local API Option &gt; ON).
+    </p>
+  </header>
+
+  <div id="status" class="venstar-empty" data-i18n="pair.discover.scanning">
+    Scanning your local network for Venstar thermostats...
+  </div>
+  <ul id="device-list" class="venstar-list"></ul>
+
+  <div class="venstar-actions">
+    <button id="btn-connect" class="homey-button-primary-full" disabled data-i18n="pair.discover.continue_button">
+      Connect
+    </button>
+    <button id="btn-refresh" class="homey-button-secondary-shadow-full" data-i18n="pair.discover.refresh_button">
+      Scan again
+    </button>
+    <button id="btn-manual" class="homey-button-secondary-shadow-full" data-i18n="pair.discover.manual_button">
+      Connect manually by IP address
+    </button>
+  </div>
+
+  <script type="text/javascript">
+    (function () {
+      let devices = [];
+      let selected = null;
+
+      const listEl = document.getElementById('device-list');
+      const statusEl = document.getElementById('status');
+      const btnConnect = document.getElementById('btn-connect');
+      const btnRefresh = document.getElementById('btn-refresh');
+      const btnManual = document.getElementById('btn-manual');
+
+      function renderList() {
+        listEl.textContent = '';
+        if (!devices.length) {
+          statusEl.style.display = 'block';
+          statusEl.textContent = Homey.__('pair.discover.empty');
+          btnConnect.disabled = true;
+          return;
+        }
+        statusEl.style.display = 'none';
+        devices.forEach((dev) => {
+          const li = document.createElement('li');
+          li.className = 'venstar-item' + (selected && selected.key === dev.key ? ' selected' : '');
+
+          const info = document.createElement('div');
+          const nameEl = document.createElement('div');
+          nameEl.style.fontWeight = '600';
+          nameEl.textContent = dev.name;
+
+          const metaEl = document.createElement('div');
+          metaEl.className = 'venstar-meta';
+          metaEl.textContent = `${dev.protocol.toUpperCase()}://${dev.host}:${dev.port}${dev.macFormatted ? ' • ' + dev.macFormatted : ''}`;
+
+          info.appendChild(nameEl);
+          info.appendChild(metaEl);
+          li.appendChild(info);
+
+          li.addEventListener('click', () => {
+            selected = dev;
+            btnConnect.disabled = false;
+            renderList();
+          });
+          listEl.appendChild(li);
+        });
+      }
+
+      async function scan() {
+        statusEl.style.display = 'block';
+        statusEl.textContent = Homey.__('pair.discover.scanning');
+        listEl.textContent = '';
+        selected = null;
+        btnConnect.disabled = true;
+        try {
+          devices = await Homey.emit('list_discovered');
+          if (devices.length === 1) {
+            selected = devices[0];
+            btnConnect.disabled = false;
+          }
+          renderList();
+        } catch (err) {
+          statusEl.textContent = err.message || String(err);
+        }
+      }
+
+      btnRefresh.addEventListener('click', scan);
+
+      btnManual.addEventListener('click', () => {
+        Homey.showView('manual_ip');
+      });
+
+      btnConnect.addEventListener('click', async () => {
+        if (!selected) return;
+        Homey.showLoadingOverlay();
+        try {
+          const probe = await Homey.emit('probe_connection', {
+            mac: selected.mac,
+            name: selected.name,
+            protocol: selected.protocol,
+            host: selected.host,
+            port: selected.port,
+            legacyTls: false,
+          });
+
+          if (probe && probe.tlsError) {
+            Homey.hideLoadingOverlay();
+            window.sessionStorage.setItem('venstar_manual_prefill', JSON.stringify({
+              host: selected.host,
+              port: selected.port,
+              protocol: selected.protocol,
+              legacyTls: Boolean(probe.legacyEligible),
+              message: probe.message,
+            }));
+            Homey.showView('manual_ip');
+            return;
+          }
+
+          if (probe && probe.needsCredentialsView) {
+            Homey.hideLoadingOverlay();
+            window.sessionStorage.setItem('venstar_creds_hint', JSON.stringify({
+              authRequired: Boolean(probe.authRequired),
+              screenlock: Boolean(probe.screenlock),
+            }));
+            Homey.showView('credentials');
+            return;
+          }
+
+          const descriptor = await Homey.emit('create_device_descriptor', {});
+          await Homey.createDevice(descriptor);
+          Homey.hideLoadingOverlay();
+          Homey.done();
+        } catch (err) {
+          Homey.hideLoadingOverlay();
+          Homey.alert(err.message || String(err), 'error');
+        }
+      });
+
+      Homey.ready();
+      scan();
+    })();
+  </script>
+</body>
+</html>

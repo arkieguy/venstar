@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Holiday schedule changed"
+  },
+  "tokens": [
+    {
+      "name": "holiday",
+      "type": "boolean",
+      "title": {
+        "en": "Holiday"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_holiday"
+    }
+  ]
+}

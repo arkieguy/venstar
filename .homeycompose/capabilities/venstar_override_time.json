@@ -1,0 +1,18 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Override Remaining"
+  },
+  "units": {
+    "en": "min"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "min": 0,
+  "max": 1440,
+  "step": 1,
+  "decimals": 0,
+  "icon": "/assets/icons/override_time.svg"
+}

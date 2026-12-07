@@ -1,0 +1,37 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Sensor Info"
+    },
+    "children": [
+      {
+        "id": "parent_thermostat",
+        "type": "label",
+        "label": {
+          "en": "Parent Thermostat"
+        },
+        "value": ""
+      },
+      {
+        "id": "sensor_type",
+        "type": "label",
+        "label": {
+          "en": "Sensor Type"
+        },
+        "value": ""
+      },
+      {
+        "id": "sensor_key",
+        "type": "label",
+        "label": {
+          "en": "Sensor Identifier"
+        },
+        "hint": {
+          "en": "Wireless sensors use their stable numeric ID; wired sensors track their thermostat slot name."
+        },
+        "value": ""
+      }
+    ]
+  }
+]

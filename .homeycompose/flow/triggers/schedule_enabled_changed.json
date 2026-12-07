@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Schedule status changed"
+  },
+  "tokens": [
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "title": {
+        "en": "Enabled"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

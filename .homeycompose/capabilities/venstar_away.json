@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Away Mode"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Away mode enabled"
+  },
+  "insightsTitleFalse": {
+    "en": "Home mode enabled"
+  },
+  "uiComponent": "toggle",
+  "icon": "/assets/icons/away.svg"
+}

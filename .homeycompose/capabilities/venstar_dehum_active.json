@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Dehumidifier Active"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Dehumidifier turned on"
+  },
+  "insightsTitleFalse": {
+    "en": "Dehumidifier turned off"
+  },
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/dehum_active.svg"
+}

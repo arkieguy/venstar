@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Active HVAC stage changed"
+  },
+  "tokens": [
+    {
+      "name": "stage",
+      "type": "number",
+      "title": {
+        "en": "Stage"
+      },
+      "example": 2
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_active_stage"
+    }
+  ]
+}

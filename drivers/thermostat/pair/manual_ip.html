@@ -1,0 +1,149 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    .venstar-warning {
+      padding: 10px 12px; margin-bottom: 12px;
+      border-radius: 6px;
+      background: rgba(217, 119, 6, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      font-size: 13px;
+      display: none;
+    }
+    .venstar-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title" data-i18n="pair.manual.title">Connect Manually</h1>
+    <p class="homey-subtitle" data-i18n="pair.manual.subtitle">
+      Enter the thermostat's IP address or hostname. For cross-VLAN setups, configure a DHCP reservation on your router.
+    </p>
+  </header>
+
+  <div id="tls-warning" class="venstar-warning"></div>
+
+  <form id="manual-form" class="homey-form">
+    <fieldset class="homey-form-fieldset">
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="host" data-i18n="pair.manual.host_label">IP Address or Hostname</label>
+        <input class="homey-form-input" id="host" type="text" placeholder="192.168.1.50" required />
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="protocol" data-i18n="pair.manual.protocol_label">Protocol</label>
+        <select class="homey-form-select" id="protocol">
+          <option value="auto" data-i18n="pair.manual.protocol_auto">Auto-detect (HTTP then HTTPS)</option>
+          <option value="http" data-i18n="pair.manual.protocol_http">HTTP</option>
+          <option value="https" data-i18n="pair.manual.protocol_https">HTTPS</option>
+        </select>
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="port" data-i18n="pair.manual.port_label">Port (optional)</label>
+        <input class="homey-form-input" id="port" type="number" min="1" max="65535" placeholder="80 or 443" />
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-checkbox">
+          <input class="homey-form-checkbox-input" id="legacyTls" type="checkbox" />
+          <span class="homey-form-checkbox-checkmark"></span>
+          <span class="homey-form-checkbox-text" data-i18n="pair.manual.legacy_tls_label">
+            Allow Legacy TLS Compatibility (for older HTTPS firmware)
+          </span>
+        </label>
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-checkbox">
+          <input class="homey-form-checkbox-input" id="hasPin" type="checkbox" />
+          <span class="homey-form-checkbox-checkmark"></span>
+          <span class="homey-form-checkbox-text">Thermostat uses a Screenlock PIN or password</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="venstar-actions">
+      <button type="submit" class="homey-button-primary-full" data-i18n="pair.manual.connect_button">
+        Test &amp; Continue
+      </button>
+    </div>
+  </form>
+
+  <script type="text/javascript">
+    (function () {
+      const form = document.getElementById('manual-form');
+      const hostEl = document.getElementById('host');
+      const protocolEl = document.getElementById('protocol');
+      const portEl = document.getElementById('port');
+      const legacyTlsEl = document.getElementById('legacyTls');
+      const hasPinEl = document.getElementById('hasPin');
+      const warningEl = document.getElementById('tls-warning');
+
+      try {
+        const raw = window.sessionStorage.getItem('venstar_manual_prefill');
+        if (raw) {
+          const prefill = JSON.parse(raw);
+          window.sessionStorage.removeItem('venstar_manual_prefill');
+          if (prefill.host) hostEl.value = prefill.host;
+          if (prefill.port) portEl.value = String(prefill.port);
+          if (prefill.protocol) protocolEl.value = prefill.protocol;
+          if (prefill.legacyTls) legacyTlsEl.checked = true;
+          if (prefill.message) {
+            warningEl.textContent = prefill.message;
+            warningEl.style.display = 'block';
+          }
+        }
+      } catch {
+        // Ignore sessionStorage errors
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        warningEl.style.display = 'none';
+        Homey.showLoadingOverlay();
+
+        try {
+          const probe = await Homey.emit('probe_connection', {
+            host: hostEl.value.trim(),
+            protocol: protocolEl.value,
+            port: portEl.value ? Number(portEl.value) : undefined,
+            legacyTls: legacyTlsEl.checked,
+          });
+
+          if (probe && probe.tlsError) {
+            Homey.hideLoadingOverlay();
+            warningEl.textContent = probe.message;
+            warningEl.style.display = 'block';
+            if (probe.legacyEligible) {
+              legacyTlsEl.checked = true;
+            }
+            return;
+          }
+
+          if ((probe && probe.needsCredentialsView) || hasPinEl.checked) {
+            Homey.hideLoadingOverlay();
+            window.sessionStorage.setItem('venstar_creds_hint', JSON.stringify({
+              authRequired: Boolean(probe && probe.authRequired),
+              screenlock: Boolean((probe && probe.screenlock) || hasPinEl.checked),
+            }));
+            Homey.showView('credentials');
+            return;
+          }
+
+          const descriptor = await Homey.emit('create_device_descriptor', {});
+          await Homey.createDevice(descriptor);
+          Homey.hideLoadingOverlay();
+          Homey.done();
+        } catch (err) {
+          Homey.hideLoadingOverlay();
+          Homey.alert(err.message || String(err), 'error');
+        }
+      });
+
+      Homey.ready();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Set schedule mode"
+  },
+  "titleFormatted": {
+    "en": "Turn schedule [[enabled]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "enabled",
+      "type": "dropdown",
+      "title": {
+        "en": "Schedule"
+      },
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On (Run schedule)"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off (Hold)"
+          }
+        }
+      ]
+    }
+  ]
+}

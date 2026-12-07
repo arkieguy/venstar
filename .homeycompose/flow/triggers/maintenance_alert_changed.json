@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Maintenance alert changed"
+  },
+  "tokens": [
+    {
+      "name": "alert_name",
+      "type": "string",
+      "title": {
+        "en": "Alert name"
+      },
+      "example": {
+        "en": "Air Filter"
+      }
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "title": {
+        "en": "Active"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Polling & Units"
+    },
+    "children": [
+      {
+        "id": "poll_interval",
+        "type": "number",
+        "label": {
+          "en": "Poll Interval"
+        },
+        "hint": {
+          "en": "How frequently Homey polls the thermostat and linked external sensors (15–300 seconds)."
+        },
+        "value": 30,
+        "min": 15,
+        "max": 300,
+        "units": {
+          "en": "s"
+        }
+      },
+      {
+        "id": "temp_units",
+        "type": "dropdown",
+        "label": {
+          "en": "Thermostat Display Units"
+        },
+        "hint": {
+          "en": "Changes the temperature scale shown on the physical Venstar wall screen."
+        },
+        "value": "0",
+        "values": [
+          {
+            "id": "0",
+            "label": {
+              "en": "Fahrenheit (°F)"
+            }
+          },
+          {
+            "id": "1",
+            "label": {
+              "en": "Celsius (°C)"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection & Hardware Info"
+    },
+    "children": [
+      {
+        "id": "host_info",
+        "type": "label",
+        "label": {
+          "en": "Endpoint"
+        },
+        "hint": {
+          "en": "Use Maintenance > Try to Repair to edit IP, protocol, legacy TLS, password, or Screenlock PIN."
+        },
+        "value": ""
+      },
+      {
+        "id": "model_info",
+        "type": "label",
+        "label": {
+          "en": "Model"
+        },
+        "value": ""
+      },
+      {
+        "id": "type_info",
+        "type": "label",
+        "label": {
+          "en": "Profile Type"
+        },
+        "value": ""
+      },
+      {
+        "id": "firmware_info",
+        "type": "label",
+        "label": {
+          "en": "Firmware"
+        },
+        "value": ""
+      },
+      {
+        "id": "mac_info",
+        "type": "label",
+        "label": {
+          "en": "MAC Address"
+        },
+        "value": ""
+      }
+    ]
+  }
+]

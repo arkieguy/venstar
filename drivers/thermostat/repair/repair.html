@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    .venstar-hint { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+    .venstar-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title" data-i18n="repair.title">Repair Venstar Connection</h1>
+    <p class="homey-subtitle" data-i18n="repair.subtitle">
+      Update network address, TLS compatibility, HTTP credentials, or Screenlock PIN.
+    </p>
+  </header>
+
+  <form id="repair-form" class="homey-form">
+    <fieldset class="homey-form-fieldset">
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="host" data-i18n="repair.host_label">IP Address or Hostname</label>
+        <input class="homey-form-input" id="host" type="text" required />
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="protocol" data-i18n="repair.protocol_label">Protocol</label>
+        <select class="homey-form-select" id="protocol">
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
+        </select>
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="port" data-i18n="repair.port_label">Port</label>
+        <input class="homey-form-input" id="port" type="number" min="1" max="65535" required />
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-checkbox">
+          <input class="homey-form-checkbox-input" id="legacyTls" type="checkbox" />
+          <span class="homey-form-checkbox-checkmark"></span>
+          <span class="homey-form-checkbox-text" data-i18n="repair.legacy_tls_label">Legacy TLS Compatibility</span>
+        </label>
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="username" data-i18n="repair.username_label">Username</label>
+        <input class="homey-form-input" id="username" type="text" autocomplete="username" />
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="password" data-i18n="repair.password_label">New Password (leave blank to keep existing)</label>
+        <input class="homey-form-input" id="password" type="password" autocomplete="new-password" />
+        <div id="pass-status" class="venstar-hint"></div>
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-checkbox">
+          <input class="homey-form-checkbox-input" id="clearPassword" type="checkbox" />
+          <span class="homey-form-checkbox-checkmark"></span>
+          <span class="homey-form-checkbox-text" data-i18n="repair.clear_password_label">Clear saved password</span>
+        </label>
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="pin" data-i18n="repair.pin_label">New Screenlock PIN (leave blank to keep existing)</label>
+        <input class="homey-form-input" id="pin" type="password" inputmode="numeric" maxlength="8" />
+        <div id="pin-status" class="venstar-hint"></div>
+      </div>
+
+      <div class="homey-form-group">
+        <label class="homey-form-checkbox">
+          <input class="homey-form-checkbox-input" id="clearPin" type="checkbox" />
+          <span class="homey-form-checkbox-checkmark"></span>
+          <span class="homey-form-checkbox-text" data-i18n="repair.clear_pin_label">Clear saved Screenlock PIN</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="venstar-actions">
+      <button type="submit" class="homey-button-primary-full" data-i18n="repair.save_button">Test &amp; Save</button>
+    </div>
+  </form>
+
+  <script type="text/javascript">
+    (function () {
+      const form = document.getElementById('repair-form');
+      const hostEl = document.getElementById('host');
+      const protocolEl = document.getElementById('protocol');
+      const portEl = document.getElementById('port');
+      const legacyTlsEl = document.getElementById('legacyTls');
+      const usernameEl = document.getElementById('username');
+      const passwordEl = document.getElementById('password');
+      const clearPasswordEl = document.getElementById('clearPassword');
+      const pinEl = document.getElementById('pin');
+      const clearPinEl = document.getElementById('clearPin');
+      const passStatusEl = document.getElementById('pass-status');
+      const pinStatusEl = document.getElementById('pin-status');
+
+      async function loadConfig() {
+        try {
+          const cfg = await Homey.emit('get_current_config');
+          hostEl.value = cfg.host || '';
+          protocolEl.value = cfg.protocol || 'http';
+          portEl.value = String(cfg.port || (cfg.protocol === 'https' ? 443 : 80));
+          legacyTlsEl.checked = Boolean(cfg.legacyTls);
+          usernameEl.value = cfg.username || '';
+          passStatusEl.textContent = cfg.hasPassword ? 'A password is currently saved.' : 'No password saved.';
+          pinStatusEl.textContent = cfg.hasPin ? 'A Screenlock PIN is currently saved.' : 'No Screenlock PIN saved.';
+        } catch (err) {
+          Homey.alert(err.message || String(err), 'error');
+        }
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        Homey.showLoadingOverlay();
+        try {
+          await Homey.emit('probe_and_save', {
+            host: hostEl.value.trim(),
+            protocol: protocolEl.value,
+            port: Number(portEl.value),
+            legacyTls: legacyTlsEl.checked,
+            username: usernameEl.value.trim(),
+            password: passwordEl.value,
+            clearPassword: clearPasswordEl.checked,
+            pin: pinEl.value.trim(),
+            clearPin: clearPinEl.checked,
+          });
+          Homey.hideLoadingOverlay();
+          Homey.done();
+        } catch (err) {
+          Homey.hideLoadingOverlay();
+          Homey.alert(err.message || String(err), 'error');
+        }
+      });
+
+      Homey.ready();
+      loadConfig();
+    })();
+  </script>
+</body>
+</html>

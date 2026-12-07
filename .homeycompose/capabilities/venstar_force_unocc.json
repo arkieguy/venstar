@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Force Unoccupied"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Force unoccupied active"
+  },
+  "insightsTitleFalse": {
+    "en": "Force unoccupied inactive"
+  },
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/force_unocc.svg"
+}

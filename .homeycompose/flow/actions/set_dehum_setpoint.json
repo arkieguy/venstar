@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Set dehumidification setpoint"
+  },
+  "titleFormatted": {
+    "en": "Set dehumidification target to [[humidity]]%"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=target_humidity.dehumidify"
+    },
+    {
+      "name": "humidity",
+      "type": "number",
+      "title": {
+        "en": "Humidity (%)"
+      },
+      "min": 25,
+      "max": 99,
+      "step": 1
+    }
+  ]
+}

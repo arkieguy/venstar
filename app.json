@@ -1,0 +1,1571 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.ArkieNet.venstar",
+  "version": "1.0.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Venstar"
+  },
+  "description": {
+    "en": "Local LAN control and multi-zone sensor monitoring for Venstar ColorTouch & Explorer Wi-Fi thermostats."
+  },
+  "category": [
+    "climate"
+  ],
+  "brandColor": "#005A9C",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Wendell Brown"
+  },
+  "support": "https://community.homey.app/",
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "Active HVAC stage changed"
+        },
+        "tokens": [
+          {
+            "name": "stage",
+            "type": "number",
+            "title": {
+              "en": "Stage"
+            },
+            "example": 2
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_active_stage"
+          }
+        ],
+        "id": "active_stage_changed"
+      },
+      {
+        "title": {
+          "en": "Away mode changed"
+        },
+        "tokens": [
+          {
+            "name": "away",
+            "type": "boolean",
+            "title": {
+              "en": "Away"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_away"
+          }
+        ],
+        "id": "away_mode_changed"
+      },
+      {
+        "title": {
+          "en": "Dehumidifier output changed"
+        },
+        "tokens": [
+          {
+            "name": "active",
+            "type": "boolean",
+            "title": {
+              "en": "Active"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_dehum_active"
+          }
+        ],
+        "id": "dehum_active_changed"
+      },
+      {
+        "title": {
+          "en": "Fan mode changed"
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Fan mode"
+            },
+            "example": {
+              "en": "on"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "fan_mode_changed"
+      },
+      {
+        "title": {
+          "en": "Fan running state changed"
+        },
+        "tokens": [
+          {
+            "name": "running",
+            "type": "boolean",
+            "title": {
+              "en": "Running"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "fan_state_changed"
+      },
+      {
+        "title": {
+          "en": "Force unoccupied changed"
+        },
+        "tokens": [
+          {
+            "name": "unoccupied",
+            "type": "boolean",
+            "title": {
+              "en": "Unoccupied"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_force_unocc"
+          }
+        ],
+        "id": "force_unocc_changed"
+      },
+      {
+        "title": {
+          "en": "Holiday schedule changed"
+        },
+        "tokens": [
+          {
+            "name": "holiday",
+            "type": "boolean",
+            "title": {
+              "en": "Holiday"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_holiday"
+          }
+        ],
+        "id": "holiday_mode_changed"
+      },
+      {
+        "title": {
+          "en": "Humidifier output changed"
+        },
+        "tokens": [
+          {
+            "name": "active",
+            "type": "boolean",
+            "title": {
+              "en": "Active"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_hum_active"
+          }
+        ],
+        "id": "hum_active_changed"
+      },
+      {
+        "title": {
+          "en": "HVAC state changed"
+        },
+        "tokens": [
+          {
+            "name": "state",
+            "type": "string",
+            "title": {
+              "en": "State"
+            },
+            "example": {
+              "en": "heating"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "hvac_state_changed"
+      },
+      {
+        "title": {
+          "en": "Indoor Air Quality (IAQ) changed"
+        },
+        "tokens": [
+          {
+            "name": "iaq",
+            "type": "number",
+            "title": {
+              "en": "IAQ"
+            },
+            "example": 42
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat|sensor&capabilities=venstar_iaq"
+          }
+        ],
+        "id": "iaq_changed"
+      },
+      {
+        "title": {
+          "en": "Maintenance alert changed"
+        },
+        "tokens": [
+          {
+            "name": "alert_name",
+            "type": "string",
+            "title": {
+              "en": "Alert name"
+            },
+            "example": {
+              "en": "Air Filter"
+            }
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "title": {
+              "en": "Active"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "maintenance_alert_changed"
+      },
+      {
+        "title": {
+          "en": "Temporary override changed"
+        },
+        "tokens": [
+          {
+            "name": "override",
+            "type": "boolean",
+            "title": {
+              "en": "Override active"
+            },
+            "example": true
+          },
+          {
+            "name": "minutes_remaining",
+            "type": "number",
+            "title": {
+              "en": "Minutes remaining"
+            },
+            "example": 60
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_override"
+          }
+        ],
+        "id": "override_state_changed"
+      },
+      {
+        "title": {
+          "en": "Schedule status changed"
+        },
+        "tokens": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "title": {
+              "en": "Enabled"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "schedule_enabled_changed"
+      },
+      {
+        "title": {
+          "en": "Schedule period changed"
+        },
+        "tokens": [
+          {
+            "name": "period",
+            "type": "string",
+            "title": {
+              "en": "Period"
+            },
+            "example": {
+              "en": "period_1"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "schedule_part_changed"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Active HVAC stage !{{is|is not}}"
+        },
+        "titleFormatted": {
+          "en": "Active HVAC stage !{{is|is not}} [[stage]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_active_stage"
+          },
+          {
+            "name": "stage",
+            "type": "number",
+            "title": {
+              "en": "Stage"
+            },
+            "min": 0,
+            "max": 4,
+            "step": 1
+          }
+        ],
+        "id": "active_stage_is"
+      },
+      {
+        "title": {
+          "en": "Away mode !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_away"
+          }
+        ],
+        "id": "away_mode_is_active"
+      },
+      {
+        "title": {
+          "en": "Dehumidifier !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_dehum_active"
+          }
+        ],
+        "id": "dehum_is_active"
+      },
+      {
+        "title": {
+          "en": "Fan !{{is|is not}} running"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "fan_is_running"
+      },
+      {
+        "title": {
+          "en": "Fan mode !{{is|is not}}"
+        },
+        "titleFormatted": {
+          "en": "Fan mode !{{is|is not}} [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "label": {
+                  "en": "Auto"
+                }
+              },
+              {
+                "id": "on",
+                "label": {
+                  "en": "On"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "fan_mode_is"
+      },
+      {
+        "title": {
+          "en": "Force unoccupied !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_force_unocc"
+          }
+        ],
+        "id": "force_unocc_is_active"
+      },
+      {
+        "title": {
+          "en": "Holiday schedule !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_holiday"
+          }
+        ],
+        "id": "holiday_mode_is_active"
+      },
+      {
+        "title": {
+          "en": "Humidifier !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_hum_active"
+          }
+        ],
+        "id": "hum_is_active"
+      },
+      {
+        "title": {
+          "en": "HVAC state !{{is|is not}}"
+        },
+        "titleFormatted": {
+          "en": "HVAC state !{{is|is not}} [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "title": {
+              "en": "State"
+            },
+            "values": [
+              {
+                "id": "idle",
+                "label": {
+                  "en": "Idle"
+                }
+              },
+              {
+                "id": "heating",
+                "label": {
+                  "en": "Heating"
+                }
+              },
+              {
+                "id": "cooling",
+                "label": {
+                  "en": "Cooling"
+                }
+              },
+              {
+                "id": "lockout",
+                "label": {
+                  "en": "Lockout"
+                }
+              },
+              {
+                "id": "error",
+                "label": {
+                  "en": "Error"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "hvac_state_is"
+      },
+      {
+        "title": {
+          "en": "Maintenance alert !{{is|is not}} active"
+        },
+        "titleFormatted": {
+          "en": "[[alert]] alert !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "alert",
+            "type": "dropdown",
+            "title": {
+              "en": "Alert"
+            },
+            "values": [
+              {
+                "id": "any",
+                "label": {
+                  "en": "Any maintenance"
+                }
+              },
+              {
+                "id": "air_filter",
+                "label": {
+                  "en": "Air Filter"
+                }
+              },
+              {
+                "id": "uv_lamp",
+                "label": {
+                  "en": "UV Lamp"
+                }
+              },
+              {
+                "id": "service",
+                "label": {
+                  "en": "Service"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "maintenance_alert_is_active"
+      },
+      {
+        "title": {
+          "en": "Temporary override !{{is|is not}} active"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_override"
+          }
+        ],
+        "id": "override_is_active"
+      },
+      {
+        "title": {
+          "en": "Schedule !{{is|is not}} enabled"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "schedule_is_enabled"
+      },
+      {
+        "title": {
+          "en": "Schedule period !{{is|is not}}"
+        },
+        "titleFormatted": {
+          "en": "Schedule period !{{is|is not}} [[period]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "period",
+            "type": "dropdown",
+            "title": {
+              "en": "Period"
+            },
+            "values": [
+              {
+                "id": "period_0",
+                "label": {
+                  "en": "Morning / Occupied 1"
+                }
+              },
+              {
+                "id": "period_1",
+                "label": {
+                  "en": "Day / Occupied 2"
+                }
+              },
+              {
+                "id": "period_2",
+                "label": {
+                  "en": "Evening / Occupied 3"
+                }
+              },
+              {
+                "id": "period_3",
+                "label": {
+                  "en": "Night / Unoccupied"
+                }
+              },
+              {
+                "id": "inactive",
+                "label": {
+                  "en": "Inactive"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "schedule_part_is"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Refresh sensor readings"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=sensor"
+          }
+        ],
+        "id": "refresh_sensor"
+      },
+      {
+        "title": {
+          "en": "Refresh thermostat status"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "refresh_thermostat"
+      },
+      {
+        "title": {
+          "en": "Set Home / Away mode"
+        },
+        "titleFormatted": {
+          "en": "Set occupancy to [[away]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=venstar_away"
+          },
+          {
+            "name": "away",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "home",
+                "label": {
+                  "en": "Home"
+                }
+              },
+              {
+                "id": "away",
+                "label": {
+                  "en": "Away"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_away_mode"
+      },
+      {
+        "title": {
+          "en": "Set dehumidification setpoint"
+        },
+        "titleFormatted": {
+          "en": "Set dehumidification target to [[humidity]]%"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=target_humidity.dehumidify"
+          },
+          {
+            "name": "humidity",
+            "type": "number",
+            "title": {
+              "en": "Humidity (%)"
+            },
+            "min": 25,
+            "max": 99,
+            "step": 1
+          }
+        ],
+        "id": "set_dehum_setpoint"
+      },
+      {
+        "title": {
+          "en": "Set fan mode"
+        },
+        "titleFormatted": {
+          "en": "Set fan mode to [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Fan mode"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "label": {
+                  "en": "Auto"
+                }
+              },
+              {
+                "id": "on",
+                "label": {
+                  "en": "On"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_fan_mode"
+      },
+      {
+        "title": {
+          "en": "Set Heat & Cool setpoints"
+        },
+        "titleFormatted": {
+          "en": "Set Heat to [[heat_temp]]°C and Cool to [[cool_temp]]°C (Switch to Auto: [[switch_to_auto]])"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=target_temperature.heat,target_temperature.cool"
+          },
+          {
+            "name": "heat_temp",
+            "type": "number",
+            "title": {
+              "en": "Heat (°C)"
+            },
+            "min": 4,
+            "max": 39,
+            "step": 0.5
+          },
+          {
+            "name": "cool_temp",
+            "type": "number",
+            "title": {
+              "en": "Cool (°C)"
+            },
+            "min": 5,
+            "max": 40,
+            "step": 0.5
+          },
+          {
+            "name": "switch_to_auto",
+            "type": "checkbox",
+            "title": {
+              "en": "Switch mode to Auto"
+            }
+          }
+        ],
+        "id": "set_heat_cool_setpoints"
+      },
+      {
+        "title": {
+          "en": "Set humidification setpoint"
+        },
+        "titleFormatted": {
+          "en": "Set humidification target to [[humidity]]%"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=target_humidity.humidify"
+          },
+          {
+            "name": "humidity",
+            "type": "number",
+            "title": {
+              "en": "Humidity (%)"
+            },
+            "min": 0,
+            "max": 60,
+            "step": 1
+          }
+        ],
+        "id": "set_hum_setpoint"
+      },
+      {
+        "title": {
+          "en": "Set schedule mode"
+        },
+        "titleFormatted": {
+          "en": "Turn schedule [[enabled]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "enabled",
+            "type": "dropdown",
+            "title": {
+              "en": "Schedule"
+            },
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On (Run schedule)"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off (Hold)"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_schedule_enabled"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Venstar Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "measure_temperature"
+      ],
+      "images": {
+        "small": "/drivers/sensor/assets/images/small.png",
+        "large": "/drivers/sensor/assets/images/large.png",
+        "xlarge": "/drivers/sensor/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "sensor",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Sensor Info"
+          },
+          "children": [
+            {
+              "id": "parent_thermostat",
+              "type": "label",
+              "label": {
+                "en": "Parent Thermostat"
+              },
+              "value": ""
+            },
+            {
+              "id": "sensor_type",
+              "type": "label",
+              "label": {
+                "en": "Sensor Type"
+              },
+              "value": ""
+            },
+            {
+              "id": "sensor_key",
+              "type": "label",
+              "label": {
+                "en": "Sensor Identifier"
+              },
+              "hint": {
+                "en": "Wireless sensors use their stable numeric ID; wired sensors track their thermostat slot name."
+              },
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Venstar Thermostat"
+      },
+      "class": "thermostat",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "discovery": "venstar-ecp",
+      "capabilities": [
+        "measure_temperature",
+        "target_temperature",
+        "target_temperature.heat",
+        "target_temperature.cool",
+        "thermostat_mode",
+        "venstar_fan_mode",
+        "venstar_hvac_state",
+        "venstar_fan_state",
+        "venstar_schedule_enabled",
+        "venstar_schedule_part"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 4,
+          "max": 40,
+          "step": 0.5
+        },
+        "target_temperature.heat": {
+          "title": {
+            "en": "Heat Setpoint"
+          },
+          "min": 4,
+          "max": 40,
+          "step": 0.5
+        },
+        "target_temperature.cool": {
+          "title": {
+            "en": "Cool Setpoint"
+          },
+          "min": 4,
+          "max": 40,
+          "step": 0.5
+        },
+        "target_humidity.humidify": {
+          "title": {
+            "en": "Humidify Setpoint"
+          },
+          "min": 0,
+          "max": 0.6,
+          "step": 0.01
+        },
+        "target_humidity.dehumidify": {
+          "title": {
+            "en": "Dehumidify Setpoint"
+          },
+          "min": 0.25,
+          "max": 0.99,
+          "step": 0.01
+        },
+        "alarm_generic.air_filter": {
+          "title": {
+            "en": "Air Filter Alert"
+          },
+          "insightsTitleTrue": {
+            "en": "Air filter needs replacement"
+          },
+          "insightsTitleFalse": {
+            "en": "Air filter OK"
+          }
+        },
+        "alarm_generic.uv_lamp": {
+          "title": {
+            "en": "UV Lamp Alert"
+          },
+          "insightsTitleTrue": {
+            "en": "UV lamp needs service"
+          },
+          "insightsTitleFalse": {
+            "en": "UV lamp OK"
+          }
+        },
+        "alarm_generic.service": {
+          "title": {
+            "en": "Service Alert"
+          },
+          "insightsTitleTrue": {
+            "en": "Service required"
+          },
+          "insightsTitleFalse": {
+            "en": "Service OK"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/thermostat/assets/images/small.png",
+        "large": "/drivers/thermostat/assets/images/large.png",
+        "xlarge": "/drivers/thermostat/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "discover"
+        },
+        {
+          "id": "manual_ip"
+        },
+        {
+          "id": "credentials"
+        }
+      ],
+      "repair": [
+        {
+          "id": "repair"
+        }
+      ],
+      "id": "thermostat",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Polling & Units"
+          },
+          "children": [
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll Interval"
+              },
+              "hint": {
+                "en": "How frequently Homey polls the thermostat and linked external sensors (15–300 seconds)."
+              },
+              "value": 30,
+              "min": 15,
+              "max": 300,
+              "units": {
+                "en": "s"
+              }
+            },
+            {
+              "id": "temp_units",
+              "type": "dropdown",
+              "label": {
+                "en": "Thermostat Display Units"
+              },
+              "hint": {
+                "en": "Changes the temperature scale shown on the physical Venstar wall screen."
+              },
+              "value": "0",
+              "values": [
+                {
+                  "id": "0",
+                  "label": {
+                    "en": "Fahrenheit (°F)"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Celsius (°C)"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection & Hardware Info"
+          },
+          "children": [
+            {
+              "id": "host_info",
+              "type": "label",
+              "label": {
+                "en": "Endpoint"
+              },
+              "hint": {
+                "en": "Use Maintenance > Try to Repair to edit IP, protocol, legacy TLS, password, or Screenlock PIN."
+              },
+              "value": ""
+            },
+            {
+              "id": "model_info",
+              "type": "label",
+              "label": {
+                "en": "Model"
+              },
+              "value": ""
+            },
+            {
+              "id": "type_info",
+              "type": "label",
+              "label": {
+                "en": "Profile Type"
+              },
+              "value": ""
+            },
+            {
+              "id": "firmware_info",
+              "type": "label",
+              "label": {
+                "en": "Firmware"
+              },
+              "value": ""
+            },
+            {
+              "id": "mac_info",
+              "type": "label",
+              "label": {
+                "en": "MAC Address"
+              },
+              "value": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "venstar_active_stage": {
+      "type": "number",
+      "title": {
+        "en": "Active Stage"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "decimals": 0,
+      "icon": "/assets/icons/active_stage.svg"
+    },
+    "venstar_away": {
+      "type": "boolean",
+      "title": {
+        "en": "Away Mode"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Away mode enabled"
+      },
+      "insightsTitleFalse": {
+        "en": "Home mode enabled"
+      },
+      "uiComponent": "toggle",
+      "icon": "/assets/icons/away.svg"
+    },
+    "venstar_dehum_active": {
+      "type": "boolean",
+      "title": {
+        "en": "Dehumidifier Active"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Dehumidifier turned on"
+      },
+      "insightsTitleFalse": {
+        "en": "Dehumidifier turned off"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/dehum_active.svg"
+    },
+    "venstar_fan_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Fan Mode"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "picker",
+      "icon": "/assets/icons/fan_mode.svg",
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto"
+          }
+        },
+        {
+          "id": "on",
+          "title": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    "venstar_fan_state": {
+      "type": "boolean",
+      "title": {
+        "en": "Fan Running"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Fan started running"
+      },
+      "insightsTitleFalse": {
+        "en": "Fan stopped running"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/fan_state.svg"
+    },
+    "venstar_force_unocc": {
+      "type": "boolean",
+      "title": {
+        "en": "Force Unoccupied"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Force unoccupied active"
+      },
+      "insightsTitleFalse": {
+        "en": "Force unoccupied inactive"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/force_unocc.svg"
+    },
+    "venstar_holiday": {
+      "type": "boolean",
+      "title": {
+        "en": "Holiday Schedule"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Holiday schedule active"
+      },
+      "insightsTitleFalse": {
+        "en": "Holiday schedule inactive"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/holiday.svg"
+    },
+    "venstar_hum_active": {
+      "type": "boolean",
+      "title": {
+        "en": "Humidifier Active"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Humidifier turned on"
+      },
+      "insightsTitleFalse": {
+        "en": "Humidifier turned off"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/hum_active.svg"
+    },
+    "venstar_hvac_state": {
+      "type": "enum",
+      "title": {
+        "en": "HVAC State"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/hvac_state.svg",
+      "values": [
+        {
+          "id": "idle",
+          "title": {
+            "en": "Idle"
+          }
+        },
+        {
+          "id": "heating",
+          "title": {
+            "en": "Heating"
+          }
+        },
+        {
+          "id": "cooling",
+          "title": {
+            "en": "Cooling"
+          }
+        },
+        {
+          "id": "lockout",
+          "title": {
+            "en": "Lockout"
+          }
+        },
+        {
+          "id": "error",
+          "title": {
+            "en": "Error"
+          }
+        }
+      ]
+    },
+    "venstar_iaq": {
+      "type": "number",
+      "title": {
+        "en": "Indoor Air Quality (IAQ)"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "min": 0,
+      "max": 500,
+      "step": 1,
+      "decimals": 0,
+      "icon": "/assets/icons/iaq.svg"
+    },
+    "venstar_override": {
+      "type": "boolean",
+      "title": {
+        "en": "Temporary Override"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Temporary override active"
+      },
+      "insightsTitleFalse": {
+        "en": "Temporary override ended"
+      },
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/override.svg"
+    },
+    "venstar_override_time": {
+      "type": "number",
+      "title": {
+        "en": "Override Remaining"
+      },
+      "units": {
+        "en": "min"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "min": 0,
+      "max": 1440,
+      "step": 1,
+      "decimals": 0,
+      "icon": "/assets/icons/override_time.svg"
+    },
+    "venstar_schedule_enabled": {
+      "type": "boolean",
+      "title": {
+        "en": "Schedule Enabled"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Schedule enabled"
+      },
+      "insightsTitleFalse": {
+        "en": "Schedule placed on hold"
+      },
+      "uiComponent": "toggle",
+      "icon": "/assets/icons/schedule_enabled.svg"
+    },
+    "venstar_schedule_part": {
+      "type": "enum",
+      "title": {
+        "en": "Schedule Period"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/schedule_part.svg",
+      "values": [
+        {
+          "id": "period_0",
+          "title": {
+            "en": "Morning"
+          }
+        },
+        {
+          "id": "period_1",
+          "title": {
+            "en": "Day"
+          }
+        },
+        {
+          "id": "period_2",
+          "title": {
+            "en": "Evening"
+          }
+        },
+        {
+          "id": "period_3",
+          "title": {
+            "en": "Night"
+          }
+        },
+        {
+          "id": "inactive",
+          "title": {
+            "en": "Inactive"
+          }
+        }
+      ]
+    }
+  },
+  "discovery": {
+    "venstar-ecp": {
+      "type": "ssdp",
+      "ssdp": {
+        "search": "colortouch:ecp"
+      },
+      "id": "{{headers.usn}}",
+      "conditions": [
+        [
+          {
+            "field": "headers.usn",
+            "match": {
+              "type": "regex",
+              "value": "^colortouch:ecp:"
+            }
+          }
+        ]
+      ]
+    },
+    "venstar-thermostat-ecp": {
+      "type": "ssdp",
+      "ssdp": {
+        "search": "venstar:thermostat:ecp"
+      },
+      "id": "{{headers.usn}}",
+      "conditions": [
+        [
+          {
+            "field": "headers.st",
+            "match": {
+              "type": "string",
+              "value": "venstar:thermostat:ecp"
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

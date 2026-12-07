@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Temporary Override"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Temporary override active"
+  },
+  "insightsTitleFalse": {
+    "en": "Temporary override ended"
+  },
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/override.svg"
+}

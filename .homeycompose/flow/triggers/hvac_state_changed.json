@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "HVAC state changed"
+  },
+  "tokens": [
+    {
+      "name": "state",
+      "type": "string",
+      "title": {
+        "en": "State"
+      },
+      "example": {
+        "en": "heating"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

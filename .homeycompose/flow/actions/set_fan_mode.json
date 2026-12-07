@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Set fan mode"
+  },
+  "titleFormatted": {
+    "en": "Set fan mode to [[mode]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "title": {
+        "en": "Fan mode"
+      },
+      "values": [
+        {
+          "id": "auto",
+          "label": {
+            "en": "Auto"
+          }
+        },
+        {
+          "id": "on",
+          "label": {
+            "en": "On"
+          }
+        }
+      ]
+    }
+  ]
+}

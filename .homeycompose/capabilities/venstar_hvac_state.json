@@ -1,0 +1,43 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "HVAC State"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/hvac_state.svg",
+  "values": [
+    {
+      "id": "idle",
+      "title": {
+        "en": "Idle"
+      }
+    },
+    {
+      "id": "heating",
+      "title": {
+        "en": "Heating"
+      }
+    },
+    {
+      "id": "cooling",
+      "title": {
+        "en": "Cooling"
+      }
+    },
+    {
+      "id": "lockout",
+      "title": {
+        "en": "Lockout"
+      }
+    },
+    {
+      "id": "error",
+      "title": {
+        "en": "Error"
+      }
+    }
+  ]
+}

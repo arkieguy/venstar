@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Refresh thermostat status"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

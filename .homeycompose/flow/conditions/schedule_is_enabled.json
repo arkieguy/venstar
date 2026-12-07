@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Schedule !{{is|is not}} enabled"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

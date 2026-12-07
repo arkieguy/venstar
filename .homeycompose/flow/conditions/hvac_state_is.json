@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "HVAC state !{{is|is not}}"
+  },
+  "titleFormatted": {
+    "en": "HVAC state !{{is|is not}} [[state]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "state",
+      "type": "dropdown",
+      "title": {
+        "en": "State"
+      },
+      "values": [
+        {
+          "id": "idle",
+          "label": {
+            "en": "Idle"
+          }
+        },
+        {
+          "id": "heating",
+          "label": {
+            "en": "Heating"
+          }
+        },
+        {
+          "id": "cooling",
+          "label": {
+            "en": "Cooling"
+          }
+        },
+        {
+          "id": "lockout",
+          "label": {
+            "en": "Lockout"
+          }
+        },
+        {
+          "id": "error",
+          "label": {
+            "en": "Error"
+          }
+        }
+      ]
+    }
+  ]
+}

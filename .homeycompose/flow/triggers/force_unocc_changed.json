@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Force unoccupied changed"
+  },
+  "tokens": [
+    {
+      "name": "unoccupied",
+      "type": "boolean",
+      "title": {
+        "en": "Unoccupied"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_force_unocc"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Indoor Air Quality (IAQ) changed"
+  },
+  "tokens": [
+    {
+      "name": "iaq",
+      "type": "number",
+      "title": {
+        "en": "IAQ"
+      },
+      "example": 42
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat|sensor&capabilities=venstar_iaq"
+    }
+  ]
+}

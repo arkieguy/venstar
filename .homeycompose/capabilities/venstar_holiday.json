@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Holiday Schedule"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Holiday schedule active"
+  },
+  "insightsTitleFalse": {
+    "en": "Holiday schedule inactive"
+  },
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/holiday.svg"
+}

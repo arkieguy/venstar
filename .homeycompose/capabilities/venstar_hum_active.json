@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Humidifier Active"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Humidifier turned on"
+  },
+  "insightsTitleFalse": {
+    "en": "Humidifier turned off"
+  },
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/hum_active.svg"
+}

@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Active HVAC stage !{{is|is not}}"
+  },
+  "titleFormatted": {
+    "en": "Active HVAC stage !{{is|is not}} [[stage]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_active_stage"
+    },
+    {
+      "name": "stage",
+      "type": "number",
+      "title": {
+        "en": "Stage"
+      },
+      "min": 0,
+      "max": 4,
+      "step": 1
+    }
+  ]
+}

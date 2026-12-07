@@ -1,0 +1,43 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Schedule Period"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/schedule_part.svg",
+  "values": [
+    {
+      "id": "period_0",
+      "title": {
+        "en": "Morning"
+      }
+    },
+    {
+      "id": "period_1",
+      "title": {
+        "en": "Day"
+      }
+    },
+    {
+      "id": "period_2",
+      "title": {
+        "en": "Evening"
+      }
+    },
+    {
+      "id": "period_3",
+      "title": {
+        "en": "Night"
+      }
+    },
+    {
+      "id": "inactive",
+      "title": {
+        "en": "Inactive"
+      }
+    }
+  ]
+}

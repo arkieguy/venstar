@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Fan running state changed"
+  },
+  "tokens": [
+    {
+      "name": "running",
+      "type": "boolean",
+      "title": {
+        "en": "Running"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

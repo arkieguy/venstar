@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Set Home / Away mode"
+  },
+  "titleFormatted": {
+    "en": "Set occupancy to [[away]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_away"
+    },
+    {
+      "name": "away",
+      "type": "dropdown",
+      "title": {
+        "en": "Mode"
+      },
+      "values": [
+        {
+          "id": "home",
+          "label": {
+            "en": "Home"
+          }
+        },
+        {
+          "id": "away",
+          "label": {
+            "en": "Away"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "name": {
+    "en": "Venstar Thermostat"
+  },
+  "class": "thermostat",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "discovery": "venstar-ecp",
+  "capabilities": [
+    "measure_temperature",
+    "target_temperature",
+    "target_temperature.heat",
+    "target_temperature.cool",
+    "thermostat_mode",
+    "venstar_fan_mode",
+    "venstar_hvac_state",
+    "venstar_fan_state",
+    "venstar_schedule_enabled",
+    "venstar_schedule_part"
+  ],
+  "capabilitiesOptions": {
+    "target_temperature": {
+      "min": 4,
+      "max": 40,
+      "step": 0.5
+    },
+    "target_temperature.heat": {
+      "title": {
+        "en": "Heat Setpoint"
+      },
+      "min": 4,
+      "max": 40,
+      "step": 0.5
+    },
+    "target_temperature.cool": {
+      "title": {
+        "en": "Cool Setpoint"
+      },
+      "min": 4,
+      "max": 40,
+      "step": 0.5
+    },
+    "target_humidity.humidify": {
+      "title": {
+        "en": "Humidify Setpoint"
+      },
+      "min": 0,
+      "max": 0.6,
+      "step": 0.01
+    },
+    "target_humidity.dehumidify": {
+      "title": {
+        "en": "Dehumidify Setpoint"
+      },
+      "min": 0.25,
+      "max": 0.99,
+      "step": 0.01
+    },
+    "alarm_generic.air_filter": {
+      "title": {
+        "en": "Air Filter Alert"
+      },
+      "insightsTitleTrue": {
+        "en": "Air filter needs replacement"
+      },
+      "insightsTitleFalse": {
+        "en": "Air filter OK"
+      }
+    },
+    "alarm_generic.uv_lamp": {
+      "title": {
+        "en": "UV Lamp Alert"
+      },
+      "insightsTitleTrue": {
+        "en": "UV lamp needs service"
+      },
+      "insightsTitleFalse": {
+        "en": "UV lamp OK"
+      }
+    },
+    "alarm_generic.service": {
+      "title": {
+        "en": "Service Alert"
+      },
+      "insightsTitleTrue": {
+        "en": "Service required"
+      },
+      "insightsTitleFalse": {
+        "en": "Service OK"
+      }
+    }
+  },
+  "images": {
+    "small": "/drivers/thermostat/assets/images/small.png",
+    "large": "/drivers/thermostat/assets/images/large.png",
+    "xlarge": "/drivers/thermostat/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "discover"
+    },
+    {
+      "id": "manual_ip"
+    },
+    {
+      "id": "credentials"
+    }
+  ],
+  "repair": [
+    {
+      "id": "repair"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Temporary override !{{is|is not}} active"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_override"
+    }
+  ]
+}

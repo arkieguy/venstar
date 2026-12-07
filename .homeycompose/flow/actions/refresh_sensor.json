@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Refresh sensor readings"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=sensor"
+    }
+  ]
+}

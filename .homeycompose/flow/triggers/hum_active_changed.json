@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Humidifier output changed"
+  },
+  "tokens": [
+    {
+      "name": "active",
+      "type": "boolean",
+      "title": {
+        "en": "Active"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_hum_active"
+    }
+  ]
+}

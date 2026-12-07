@@ -1,0 +1,48 @@
+{
+  "title": {
+    "en": "Maintenance alert !{{is|is not}} active"
+  },
+  "titleFormatted": {
+    "en": "[[alert]] alert !{{is|is not}} active"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "alert",
+      "type": "dropdown",
+      "title": {
+        "en": "Alert"
+      },
+      "values": [
+        {
+          "id": "any",
+          "label": {
+            "en": "Any maintenance"
+          }
+        },
+        {
+          "id": "air_filter",
+          "label": {
+            "en": "Air Filter"
+          }
+        },
+        {
+          "id": "uv_lamp",
+          "label": {
+            "en": "UV Lamp"
+          }
+        },
+        {
+          "id": "service",
+          "label": {
+            "en": "Service"
+          }
+        }
+      ]
+    }
+  ]
+}

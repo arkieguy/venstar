@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Schedule Enabled"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Schedule enabled"
+  },
+  "insightsTitleFalse": {
+    "en": "Schedule placed on hold"
+  },
+  "uiComponent": "toggle",
+  "icon": "/assets/icons/schedule_enabled.svg"
+}

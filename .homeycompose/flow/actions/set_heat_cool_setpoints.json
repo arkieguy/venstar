@@ -1,0 +1,42 @@
+{
+  "title": {
+    "en": "Set Heat & Cool setpoints"
+  },
+  "titleFormatted": {
+    "en": "Set Heat to [[heat_temp]]°C and Cool to [[cool_temp]]°C (Switch to Auto: [[switch_to_auto]])"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=target_temperature.heat,target_temperature.cool"
+    },
+    {
+      "name": "heat_temp",
+      "type": "number",
+      "title": {
+        "en": "Heat (°C)"
+      },
+      "min": 4,
+      "max": 39,
+      "step": 0.5
+    },
+    {
+      "name": "cool_temp",
+      "type": "number",
+      "title": {
+        "en": "Cool (°C)"
+      },
+      "min": 5,
+      "max": 40,
+      "step": 0.5
+    },
+    {
+      "name": "switch_to_auto",
+      "type": "checkbox",
+      "title": {
+        "en": "Switch mode to Auto"
+      }
+    }
+  ]
+}

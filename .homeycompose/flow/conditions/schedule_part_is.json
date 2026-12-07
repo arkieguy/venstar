@@ -1,0 +1,54 @@
+{
+  "title": {
+    "en": "Schedule period !{{is|is not}}"
+  },
+  "titleFormatted": {
+    "en": "Schedule period !{{is|is not}} [[period]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "period",
+      "type": "dropdown",
+      "title": {
+        "en": "Period"
+      },
+      "values": [
+        {
+          "id": "period_0",
+          "label": {
+            "en": "Morning / Occupied 1"
+          }
+        },
+        {
+          "id": "period_1",
+          "label": {
+            "en": "Day / Occupied 2"
+          }
+        },
+        {
+          "id": "period_2",
+          "label": {
+            "en": "Evening / Occupied 3"
+          }
+        },
+        {
+          "id": "period_3",
+          "label": {
+            "en": "Night / Unoccupied"
+          }
+        },
+        {
+          "id": "inactive",
+          "label": {
+            "en": "Inactive"
+          }
+        }
+      ]
+    }
+  ]
+}

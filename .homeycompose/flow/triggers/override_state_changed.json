@@ -1,0 +1,30 @@
+{
+  "title": {
+    "en": "Temporary override changed"
+  },
+  "tokens": [
+    {
+      "name": "override",
+      "type": "boolean",
+      "title": {
+        "en": "Override active"
+      },
+      "example": true
+    },
+    {
+      "name": "minutes_remaining",
+      "type": "number",
+      "title": {
+        "en": "Minutes remaining"
+      },
+      "example": 60
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_override"
+    }
+  ]
+}

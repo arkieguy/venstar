@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Fan !{{is|is not}} running"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

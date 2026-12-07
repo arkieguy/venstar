@@ -1,0 +1,33 @@
+{
+  "name": {
+    "en": "Venstar Sensor"
+  },
+  "class": "sensor",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "measure_temperature"
+  ],
+  "images": {
+    "small": "/drivers/sensor/assets/images/small.png",
+    "large": "/drivers/sensor/assets/images/large.png",
+    "xlarge": "/drivers/sensor/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

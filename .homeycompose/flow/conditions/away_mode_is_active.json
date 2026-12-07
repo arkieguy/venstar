@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Away mode !{{is|is not}} active"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=venstar_away"
+    }
+  ]
+}

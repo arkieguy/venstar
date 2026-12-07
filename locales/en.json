@@ -1,0 +1,72 @@
+{
+  "errors": {
+    "off_mode_target": "Thermostat is Off. Select Heat, Cool, or Auto mode first, or adjust the Heat/Cool setpoints directly.",
+    "deadband_violation": "Cool setpoint must be at least __delta__ __unit__ higher than Heat setpoint.",
+    "away_lockout": "Thermostat is in Away mode. Disable Away mode before changing temperature setpoints.",
+    "mode_not_supported": "The selected mode (__mode__) is not supported by this thermostat's hardware configuration.",
+    "auto_mode_not_supported": "Auto mode is not supported by this thermostat's hardware configuration.",
+    "invalid_credentials": "Authentication failed. Check the thermostat's Local API username and password.",
+    "pin_required_or_invalid": "Thermostat rejected the command due to an invalid or missing Screenlock PIN. Update the PIN via Repair.",
+    "api_rejected": "Thermostat rejected the command: __reason__",
+    "network_unreachable": "Unable to reach the thermostat at __host__:__port__. Verify power, Wi-Fi, and that Local API is enabled.",
+    "tls_legacy_required": "HTTPS handshake failed against legacy thermostat TLS firmware. Enable Legacy TLS Compatibility to connect.",
+    "tls_wrong_protocol": "Received a non-HTTPS response on the configured HTTPS port. Try HTTP instead.",
+    "no_parent_thermostat": "No Venstar Thermostat is paired yet. Pair a Venstar Thermostat first before adding Venstar Sensors.",
+    "no_unpaired_sensors": "No unpaired external Venstar sensors were found on your paired thermostats.",
+    "parent_removed": "Parent Venstar thermostat was removed. Please delete or re-pair this sensor.",
+    "parent_offline": "Parent Venstar thermostat is currently offline.",
+    "sensor_missing": "Sensor is no longer reporting from the thermostat (check wireless battery or wiring).",
+    "already_paired": "This thermostat is already paired with Homey.",
+    "invalid_host": "Please enter a valid IP address or hostname."
+  },
+  "pair": {
+    "discover": {
+      "title": "Discover Venstar Thermostats",
+      "subtitle": "Ensure Local API is enabled on your thermostat (Menu > Wi-Fi > Local API Option > ON).",
+      "scanning": "Scanning your local network for Venstar thermostats...",
+      "empty": "No new Venstar thermostats were discovered automatically.",
+      "manual_button": "Connect manually by IP address",
+      "refresh_button": "Scan again",
+      "continue_button": "Connect"
+    },
+    "manual": {
+      "title": "Connect Manually",
+      "subtitle": "Enter the thermostat's IP address or hostname. For cross-VLAN setups, configure a DHCP reservation on your router.",
+      "host_label": "IP Address or Hostname",
+      "port_label": "Port (optional)",
+      "protocol_label": "Protocol",
+      "protocol_auto": "Auto-detect (HTTP then HTTPS)",
+      "protocol_http": "HTTP",
+      "protocol_https": "HTTPS",
+      "legacy_tls_label": "Allow Legacy TLS Compatibility (for older HTTPS firmware)",
+      "connect_button": "Test & Continue"
+    },
+    "credentials": {
+      "title": "Authentication & Screenlock",
+      "subtitle": "Provide credentials if required by your thermostat's Local API.",
+      "username_label": "Username",
+      "password_label": "Password",
+      "pin_label": "Screenlock PIN (optional)",
+      "pin_hint": "Only required if Screenlock is enabled on the physical thermostat.",
+      "submit_button": "Verify & Pair"
+    }
+  },
+  "repair": {
+    "title": "Repair Venstar Connection",
+    "subtitle": "Update network address, TLS compatibility, HTTP credentials, or Screenlock PIN.",
+    "host_label": "IP Address or Hostname",
+    "port_label": "Port",
+    "protocol_label": "Protocol",
+    "legacy_tls_label": "Legacy TLS Compatibility",
+    "username_label": "Username",
+    "password_label": "New Password (leave blank to keep existing)",
+    "clear_password_label": "Clear saved password",
+    "pin_label": "New Screenlock PIN (leave blank to keep existing)",
+    "clear_pin_label": "Clear saved Screenlock PIN",
+    "save_button": "Test & Save"
+  },
+  "insights": {
+    "daily_heat_title": "__name__ — Daily Heating Runtime",
+    "daily_cool_title": "__name__ — Daily Cooling Runtime"
+  }
+}

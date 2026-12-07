@@ -1,0 +1,25 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Fan Mode"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "picker",
+  "icon": "/assets/icons/fan_mode.svg",
+  "values": [
+    {
+      "id": "auto",
+      "title": {
+        "en": "Auto"
+      }
+    },
+    {
+      "id": "on",
+      "title": {
+        "en": "On"
+      }
+    }
+  ]
+}

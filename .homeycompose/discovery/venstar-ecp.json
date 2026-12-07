@@ -1,0 +1,18 @@
+{
+  "type": "ssdp",
+  "ssdp": {
+    "search": "colortouch:ecp"
+  },
+  "id": "{{headers.usn}}",
+  "conditions": [
+    [
+      {
+        "field": "headers.usn",
+        "match": {
+          "type": "regex",
+          "value": "^colortouch:ecp:"
+        }
+      }
+    ]
+  ]
+}
