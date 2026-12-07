@@ -197,6 +197,7 @@ class MockVenstarServer {
     this.alerts404 = Boolean(opts.alerts404);
     this.runtimes404 = Boolean(opts.runtimes404);
     this.responseDelayMs = Number(opts.responseDelayMs) || 0;
+    this.onRequest = typeof opts.onRequest === 'function' ? opts.onRequest : null;
     this.failNetwork = false;
 
     this.state = createProfileState(this.profile);
@@ -216,7 +217,7 @@ class MockVenstarServer {
     this.forceNextStale = markStale;
   }
 
-  async start() {
+  async start({ host = '127.0.0.1', port = 0 } = {}) {
     const handler = (req, res) => {
       this._handleRequest(req, res);
     };
@@ -229,8 +230,10 @@ class MockVenstarServer {
       this._server = http.createServer(handler);
     }
 
-    await new Promise((resolve) => {
-      this._server.listen(0, '127.0.0.1', () => {
+    await new Promise((resolve, reject) => {
+      this._server.once('error', reject);
+      this._server.listen(port, host, () => {
+        this._server.removeListener('error', reject);
         this.port = this._server.address().port;
         resolve();
       });
@@ -342,6 +345,14 @@ class MockVenstarServer {
           headers: { ...req.headers },
           body: bodyStr,
         });
+        if (this.onRequest) {
+          this.onRequest({
+            method: req.method,
+            url: req.url,
+            body: bodyStr,
+            remoteAddress: req.socket && req.socket.remoteAddress,
+          });
+        }
 
         if (!this._checkAuth(req, res)) return;
 
