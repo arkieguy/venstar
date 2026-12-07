@@ -43,7 +43,12 @@
   "author": {
     "name": "Wendell Brown"
   },
-  "support": "https://community.homey.app/",
+  "homepage": "https://github.com/arkieguy/venstar",
+  "source": "https://github.com/arkieguy/venstar",
+  "bugs": {
+    "url": "https://github.com/arkieguy/venstar/issues"
+  },
+  "support": "https://github.com/arkieguy/venstar/issues",
   "flow": {
     "triggers": [
       {
