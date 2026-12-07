@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="2.5" y="4" width="19" height="16" rx="3"/>
-  <rect x="5.5" y="7" width="13" height="10" rx="1.5"/>
-  <path d="M9 12h6"/>
-  <path d="M12 9v6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Right-side 3D perspective line-art of Venstar ColorTouch wall thermostat -->
+  <!-- Back/right 3D housing thickness edge -->
+  <path stroke-width="24" d="M 162 214 L 222 186 Q 238 178 262 181 L 814 232 Q 854 236 854 276 L 854 652 Q 854 686 822 700 L 762 728"/>
+  <!-- Front bezel face (angled toward viewer from right side) -->
+  <path stroke-width="26" d="M 110 248 Q 110 206 152 210 L 752 262 Q 792 266 792 306 L 792 694 Q 792 734 752 730 L 152 768 Q 110 770 110 728 Z"/>
+  <!-- Right-side top & bottom corner depth connectors -->
+  <path stroke-width="20" d="M 784 274 L 844 246"/>
+  <!-- Recessed ColorTouch touchscreen bezel -->
+  <path stroke-width="22" d="M 178 308 Q 178 288 198 290 L 714 330 Q 734 332 734 352 L 734 612 Q 734 632 714 632 L 198 656 Q 178 657 178 637 Z"/>
+  <!-- Touchscreen top status divider & bottom mode bar divider -->
+  <path stroke-width="14" d="M 184 356 L 728 388"/>
+  <path stroke-width="14" d="M 184 584 L 728 570"/>
+  <!-- Bottom mode button separators -->
+  <path stroke-width="14" d="M 320 581 L 320 649"/>
+  <path stroke-width="14" d="M 456 577 L 456 643"/>
+  <path stroke-width="14" d="M 592 574 L 592 637"/>
+  <!-- Minimalist temperature dial / setpoint UI linework -->
+  <path stroke-width="22" d="M 276 420 L 352 424 L 306 534"/>
+  <path stroke-width="22" d="M 392 434 Q 422 414 446 434 Q 464 452 442 478 L 388 532 L 456 532"/>
+  <!-- Warmer / Cooler button outlines on right of touchscreen -->
+  <path stroke-width="16" d="M 548 416 L 672 424 L 672 476 L 548 470 Z"/>
+  <path stroke-width="16" d="M 548 494 L 672 500 L 672 548 L 548 544 Z"/>
+  <!-- Subtle wall-mount bottom emblem line -->
+  <path stroke-width="18" d="M 386 704 L 522 696"/>
 </svg>

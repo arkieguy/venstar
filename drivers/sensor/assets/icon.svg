@@ -1,8 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="7" y="3" width="10" height="18" rx="3"/>
-  <path d="M12 8v6"/>
-  <circle cx="12" cy="15.5" r="1.5" fill="currentColor"/>
-  <path d="M4 9a5 5 0 0 0 0 6"/>
-  <path d="M20 9a5 5 0 0 1 0 6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Right-side 3D perspective line-art of Venstar ACC-TSENWIFI wireless remote sensor -->
+  <!-- Back/right 3D side housing -->
+  <path stroke-width="24" d="M 284 126 L 372 104 Q 402 96 434 102 L 664 146 Q 716 156 716 212 L 716 742 Q 716 792 672 806 L 584 836"/>
+  <!-- Front angled face of sensor enclosure -->
+  <path stroke-width="26" d="M 224 176 Q 224 122 278 130 L 552 174 Q 604 182 604 236 L 604 794 Q 604 848 552 844 L 278 824 Q 224 820 224 766 Z"/>
+  <!-- Right-side depth bevel line & top-right seam -->
+  <path stroke-width="18" d="M 594 198 L 702 168"/>
+  <path stroke-width="16" d="M 656 182 L 656 798"/>
+  <!-- Precision side ventilation slots on right wall (signature ACC-TSENWIFI detail) -->
+  <path stroke-width="16" d="M 678 272 L 698 267"/>
+  <path stroke-width="16" d="M 678 320 L 698 315"/>
+  <path stroke-width="16" d="M 678 368 L 698 363"/>
+  <path stroke-width="16" d="M 678 416 L 698 411"/>
+  <path stroke-width="16" d="M 678 464 L 698 459"/>
+  <path stroke-width="16" d="M 678 512 L 698 507"/>
+  <path stroke-width="16" d="M 678 560 L 698 555"/>
+  <path stroke-width="16" d="M 678 608 L 698 603"/>
+  <path stroke-width="16" d="M 678 656 L 698 651"/>
+  <!-- Front subtle status LED ring -->
+  <circle cx="516" cy="264" r="16" stroke-width="18"/>
+  <!-- Subtle wireless indicator waves on left side -->
+  <path stroke-width="22" d="M 152 386 A 140 140 0 0 0 152 574"/>
+  <path stroke-width="22" d="M 96 334 A 210 210 0 0 0 96 626"/>
 </svg>

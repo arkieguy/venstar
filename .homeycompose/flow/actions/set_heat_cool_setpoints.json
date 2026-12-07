@@ -3,7 +3,7 @@
     "en": "Set Heat & Cool setpoints"
   },
   "titleFormatted": {
-    "en": "Set Heat to [[heat_temp]]°C and Cool to [[cool_temp]]°C (Switch to Auto: [[switch_to_auto]])"
+    "en": "Set Heat to [[heat_temp]]°C and Cool to [[cool_temp]]°C, switch to Auto: [[switch_to_auto]]"
   },
   "args": [
     {
@@ -15,7 +15,7 @@
       "name": "heat_temp",
       "type": "number",
       "title": {
-        "en": "Heat (°C)"
+        "en": "Heat"
       },
       "min": 4,
       "max": 39,
@@ -25,7 +25,7 @@
       "name": "cool_temp",
       "type": "number",
       "title": {
-        "en": "Cool (°C)"
+        "en": "Cool"
       },
       "min": 5,
       "max": 40,
