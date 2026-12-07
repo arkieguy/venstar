@@ -25,6 +25,7 @@ class SensorDriver extends Homey.Driver {
     );
 
     const candidates = [];
+    let totalExternalSensors = 0;
 
     for (const coordinator of coordinators) {
       if (!coordinator.sensors || !coordinator.info) {
@@ -42,7 +43,9 @@ class SensorDriver extends Homey.Driver {
       const externalSensors = extractExternalSensors(coordinator.sensors, coordinator.parentId, tempUnits);
 
       for (const sensor of externalSensors) {
-        if (!sensor.valid || pairedSensorIds.has(sensor.id)) continue;
+        if (!sensor.valid) continue;
+        totalExternalSensors += 1;
+        if (pairedSensorIds.has(sensor.id)) continue;
 
         candidates.push({
           name: `${coordinator.thermostatName} — ${sensor.name}`,
@@ -68,10 +71,13 @@ class SensorDriver extends Homey.Driver {
     }
 
     if (candidates.length === 0) {
-      throw localizeError(this.homey, {
-        i18nKey: 'errors.no_unpaired_sensors',
-        message: 'No unpaired external Venstar sensors found.',
-      });
+      if (totalExternalSensors === 0) {
+        throw localizeError(this.homey, {
+          i18nKey: 'errors.no_unpaired_sensors',
+          message: 'No unpaired external Venstar sensors found.',
+        });
+      }
+      return [];
     }
 
     return candidates;

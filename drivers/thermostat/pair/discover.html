@@ -33,6 +33,16 @@
   </div>
   <ul id="device-list" class="venstar-list"></ul>
 
+  <div class="homey-form-group" style="margin: 12px 0;">
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="hasPin" type="checkbox" />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text" data-i18n="pair.discover.has_pin_label">
+        Thermostat has a Screenlock PIN
+      </span>
+    </label>
+  </div>
+
   <div class="venstar-actions">
     <button id="btn-connect" class="homey-button-primary-full" disabled data-i18n="pair.discover.continue_button">
       Connect
@@ -55,6 +65,7 @@
       const btnConnect = document.getElementById('btn-connect');
       const btnRefresh = document.getElementById('btn-refresh');
       const btnManual = document.getElementById('btn-manual');
+      const hasPinEl = document.getElementById('hasPin');
 
       function renderList() {
         listEl.textContent = '';
@@ -131,21 +142,24 @@
           if (probe && probe.tlsError) {
             Homey.hideLoadingOverlay();
             window.sessionStorage.setItem('venstar_manual_prefill', JSON.stringify({
+              mac: selected.mac || null,
+              name: selected.name || null,
               host: selected.host,
               port: selected.port,
               protocol: selected.protocol,
               legacyTls: Boolean(probe.legacyEligible),
+              hasPin: hasPinEl.checked,
               message: probe.message,
             }));
             Homey.showView('manual_ip');
             return;
           }
 
-          if (probe && probe.needsCredentialsView) {
+          if ((probe && probe.needsCredentialsView) || hasPinEl.checked) {
             Homey.hideLoadingOverlay();
             window.sessionStorage.setItem('venstar_creds_hint', JSON.stringify({
-              authRequired: Boolean(probe.authRequired),
-              screenlock: Boolean(probe.screenlock),
+              authRequired: Boolean(probe && probe.authRequired),
+              screenlock: Boolean((probe && probe.screenlock) || hasPinEl.checked),
             }));
             Homey.showView('credentials');
             return;

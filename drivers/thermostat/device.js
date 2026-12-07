@@ -158,6 +158,12 @@ class ThermostatDevice extends Homey.Device {
       let nextCool = hasCoolField ? info.cooltemp : limits.coolMax;
       let isSetpointEdit = false;
 
+      const clampSingle = (val, min, max) => {
+        const step = tempUnits === 1 ? 0.5 : 1;
+        const clamped = Math.max(min, Math.min(max, val));
+        return Math.round(clamped / step) * step;
+      };
+
       const hasExplicitHeat = values['target_temperature.heat'] !== undefined;
       const hasExplicitCool = values['target_temperature.cool'] !== undefined;
       const hasPrimaryTarget = values.target_temperature !== undefined;
@@ -189,6 +195,9 @@ class ThermostatDevice extends Homey.Device {
           });
           nextHeat = adjusted.rawHeat;
           nextCool = adjusted.rawCool;
+        } else {
+          if (hasHeatField) nextHeat = clampSingle(nextHeat, limits.heatMin, limits.heatMax);
+          if (hasCoolField) nextCool = clampSingle(nextCool, limits.coolMin, limits.coolMax);
         }
       } else if (hasPrimaryTarget) {
         isSetpointEdit = true;
@@ -209,6 +218,8 @@ class ThermostatDevice extends Homey.Device {
             });
             nextHeat = adjusted.rawHeat;
             nextCool = adjusted.rawCool;
+          } else if (hasHeatField) {
+            nextHeat = clampSingle(nextHeat, limits.heatMin, limits.heatMax);
           }
         } else if (nextModeStr === 'cool') {
           nextCool = homeyToVenstarTemp(values.target_temperature, tempUnits, {
@@ -225,6 +236,8 @@ class ThermostatDevice extends Homey.Device {
             });
             nextHeat = adjusted.rawHeat;
             nextCool = adjusted.rawCool;
+          } else if (hasCoolField) {
+            nextCool = clampSingle(nextCool, limits.coolMin, limits.coolMax);
           }
         } else if (nextModeStr === 'auto') {
           const prevTargetC = this.getCapabilityValue('target_temperature');
@@ -407,8 +420,26 @@ class ThermostatDevice extends Homey.Device {
     this._lastAlerts = mapped.alerts;
     this._hydrated = true;
 
+    // Persist runtime cache fields in store (diff-checked to avoid unnecessary writes).
+    await this._syncRuntimeStoreCache(mapped.rawCache);
+
     // Sync diagnostic settings & remote temp_units changes (diff-checked).
     await this._syncDiagnosticSettings(rootInfo, info);
+  }
+
+  async _syncRuntimeStoreCache(rawCache) {
+    if (!rawCache) return;
+    const desired = {
+      lastKnownTempUnits: rawCache.tempUnits,
+      lastRawHeatTemp: rawCache.rawHeat,
+      lastRawCoolTemp: rawCache.rawCool,
+      lastSetpointDelta: rawCache.limits ? rawCache.limits.delta : null,
+    };
+    for (const [key, value] of Object.entries(desired)) {
+      if (this.getStoreValue(key) !== value) {
+        await this.setStoreValue(key, value).catch(() => {});
+      }
+    }
   }
 
   async _emitStateTriggers(prevValues, nextValues, prevAlertsMap, nextAlerts) {
@@ -490,15 +521,23 @@ class ThermostatDevice extends Homey.Device {
     const coolId = `venstar_${shortId}_daily_cool_min`;
     const name = this.getName();
 
+    const translateTitle = (key, fallback) => {
+      if (typeof this.homey.__ === 'function') {
+        const translated = this.homey.__(key, { name });
+        if (translated && translated !== key) return translated;
+      }
+      return fallback;
+    };
+
     this._heatLog = await this._getOrCreateLog(heatId, {
-      title: { en: `${name} — Daily Heating Runtime` },
+      title: { en: translateTitle('insights.daily_heat_title', `${name} — Daily Heating Runtime`) },
       type: 'number',
       units: 'min',
       decimals: 0,
     });
 
     this._coolLog = await this._getOrCreateLog(coolId, {
-      title: { en: `${name} — Daily Cooling Runtime` },
+      title: { en: translateTitle('insights.daily_cool_title', `${name} — Daily Cooling Runtime`) },
       type: 'number',
       units: 'min',
       decimals: 0,

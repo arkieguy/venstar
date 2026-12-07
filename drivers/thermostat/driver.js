@@ -5,6 +5,7 @@ const Homey = require('homey');
 const { VenstarClient } = require('../../lib/venstar-client');
 const { parseUsn, parseLocation, normalizeMac, formatMacColon } = require('../../lib/ssdp-parser');
 const { computeThermostatCapabilities, normalizeBool } = require('../../lib/capability-mapper');
+const { resolveHardwareLimits } = require('../../lib/temperature-math');
 const { VenstarTlsError, VenstarAuthError, VenstarPinError, localizeError } = require('../../lib/errors');
 
 class ThermostatDriver extends Homey.Driver {
@@ -293,6 +294,9 @@ class ThermostatDriver extends Homey.Driver {
         const displayName = (info && info.name) || pendingTarget.name || `Venstar (${pendingTarget.host})`;
         const hostInfo = `${pendingTarget.protocol}://${pendingTarget.host}:${pendingTarget.port}`;
 
+        const tempUnits = info && info.tempunits === 1 ? 1 : 0;
+        const limits = resolveHardwareLimits(info || {}, tempUnits);
+
         return {
           name: displayName,
           data: { id: dataId },
@@ -311,7 +315,10 @@ class ThermostatDriver extends Homey.Driver {
             model: String((rootInfo && rootInfo.model) || 'COLORTOUCH'),
             apiVersion: Number((rootInfo && rootInfo.api_ver) || 0),
             firmware: String((rootInfo && rootInfo.firmware) || ''),
-            lastKnownTempUnits: info && info.tempunits === 1 ? 1 : 0,
+            lastKnownTempUnits: tempUnits,
+            lastRawHeatTemp: info && typeof info.heattemp === 'number' ? info.heattemp : null,
+            lastRawCoolTemp: info && typeof info.cooltemp === 'number' ? info.cooltemp : null,
+            lastSetpointDelta: limits.delta,
           },
           settings: {
             poll_interval: 30,

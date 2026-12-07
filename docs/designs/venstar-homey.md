@@ -323,7 +323,7 @@ All conversions operate deterministically with zero dependency on `homey` (throw
     *   `credentials.html`: Shown when probe returns `401` (Username + Password) OR when the user clicks *"Thermostat has a Screenlock PIN"* / `screenlock === 1` is reported. Validates credentials and optional PIN live (`verify_credentials`).
     *   Completion: `create_device_descriptor` returns the fully probed Homey device descriptor (with initial `capabilities`, `capabilitiesOptions`, `data`, `store`, `settings`), and the frontend calls `Homey.createDevice(descriptor)` + `Homey.done()`.
 3.  **Thermostat Repair Flow (`drivers/thermostat/repair/repair.html`):**
-    *   `driver.compose.json` declares `"repair": [{ "id": "repair_connection" }]`.
+    *   `driver.compose.json` declares `"repair": [{ "id": "repair" }]`.
     *   `repair.html` calls `get_current_config` (receiving `host`, `port`, `protocol`, `legacyTls`, `username`, `hasPassword`, `hasPin`—never raw secrets) and submits edits (including explicit *"Clear saved password"* and *"Clear saved PIN"* checkboxes) to `probe_and_save`, which validates live, persists to `store`, syncs read-only `settings.host_info`, cancels backoff, and reconfigures the live `VenstarCoordinator`.
 4.  **Sensor Pairing Flow (`drivers/sensor/driver.compose.json`):**
     *   Uses built-in `"pair": [{ "id": "list_devices", "template": "list_devices", "navigation": { "next": "add_devices" } }, { "id": "add_devices", "template": "add_devices" }]` (no custom HTML files needed).
@@ -596,7 +596,7 @@ Venstar/
 
 #### 9. `Venstar/drivers/thermostat/*`
 
-*   **`driver.compose.json`:** `class: "thermostat"`, `discovery: "venstar-ecp"`, baseline `capabilities` + localized `capabilitiesOptions` for all 7 system sub-capabilities, `pair: [{ id: "discover" }, { id: "manual_ip" }, { id: "credentials" }]`, `repair: [{ id: "repair_connection" }]`, and driver `images` (`75x75`, `500x500`, `1000x1000`).
+*   **`driver.compose.json`:** `class: "thermostat"`, `discovery: "venstar-ecp"`, baseline `capabilities` + localized `capabilitiesOptions` for all 7 system sub-capabilities, `pair: [{ id: "discover" }, { id: "manual_ip" }, { id: "credentials" }]`, `repair: [{ id: "repair" }]`, and driver `images` (`75x75`, `500x500`, `1000x1000`).
 *   **`driver.settings.compose.json`:** `poll_interval`, `temp_units` (`"0"` / `"1"`), and read-only diagnostic labels (`host_info`, `model_info`, `type_info`, `firmware_info`, `mac_info`).
 *   **`driver.js` (`ThermostatDriver`):**
     *   `onInit()`: Subscribes to secondary `venstar-thermostat-ecp` strategy (`result` + `addressChanged`) forwarding matches to `device.handleDiscoveryUpdate(result)`.

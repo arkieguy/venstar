@@ -59,7 +59,9 @@
         <label class="homey-form-checkbox">
           <input class="homey-form-checkbox-input" id="hasPin" type="checkbox" />
           <span class="homey-form-checkbox-checkmark"></span>
-          <span class="homey-form-checkbox-text">Thermostat uses a Screenlock PIN or password</span>
+          <span class="homey-form-checkbox-text" data-i18n="pair.manual.has_pin_label">
+            Thermostat uses a Screenlock PIN or password
+          </span>
         </label>
       </div>
     </fieldset>
@@ -81,15 +83,25 @@
       const hasPinEl = document.getElementById('hasPin');
       const warningEl = document.getElementById('tls-warning');
 
+      let prefillHost = null;
+      let prefillMac = null;
+      let prefillName = null;
+
       try {
         const raw = window.sessionStorage.getItem('venstar_manual_prefill');
         if (raw) {
           const prefill = JSON.parse(raw);
           window.sessionStorage.removeItem('venstar_manual_prefill');
-          if (prefill.host) hostEl.value = prefill.host;
+          if (prefill.host) {
+            hostEl.value = prefill.host;
+            prefillHost = String(prefill.host).trim();
+          }
+          if (prefill.mac) prefillMac = prefill.mac;
+          if (prefill.name) prefillName = prefill.name;
           if (prefill.port) portEl.value = String(prefill.port);
           if (prefill.protocol) protocolEl.value = prefill.protocol;
           if (prefill.legacyTls) legacyTlsEl.checked = true;
+          if (prefill.hasPin) hasPinEl.checked = true;
           if (prefill.message) {
             warningEl.textContent = prefill.message;
             warningEl.style.display = 'block';
@@ -105,8 +117,12 @@
         Homey.showLoadingOverlay();
 
         try {
+          const enteredHost = hostEl.value.trim();
+          const keepPrefillMeta = Boolean(prefillHost && enteredHost === prefillHost);
           const probe = await Homey.emit('probe_connection', {
-            host: hostEl.value.trim(),
+            mac: keepPrefillMeta ? prefillMac : undefined,
+            name: keepPrefillMeta ? prefillName : undefined,
+            host: enteredHost,
             protocol: protocolEl.value,
             port: portEl.value ? Number(portEl.value) : undefined,
             legacyTls: legacyTlsEl.checked,

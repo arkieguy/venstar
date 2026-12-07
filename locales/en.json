@@ -27,7 +27,8 @@
       "empty": "No new Venstar thermostats were discovered automatically.",
       "manual_button": "Connect manually by IP address",
       "refresh_button": "Scan again",
-      "continue_button": "Connect"
+      "continue_button": "Connect",
+      "has_pin_label": "Thermostat has a Screenlock PIN"
     },
     "manual": {
       "title": "Connect Manually",
@@ -39,6 +40,7 @@
       "protocol_http": "HTTP",
       "protocol_https": "HTTPS",
       "legacy_tls_label": "Allow Legacy TLS Compatibility (for older HTTPS firmware)",
+      "has_pin_label": "Thermostat uses a Screenlock PIN or password",
       "connect_button": "Test & Continue"
     },
     "credentials": {

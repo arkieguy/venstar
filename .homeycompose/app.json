@@ -10,11 +10,28 @@
     "en": "Venstar"
   },
   "description": {
-    "en": "Local LAN control and multi-zone sensor monitoring for Venstar ColorTouch & Explorer Wi-Fi thermostats."
+    "en": "100% local LAN control, multi-zone remote sensors, Insights, and Flows for Venstar ColorTouch & Explorer thermostats."
   },
   "category": [
     "climate"
   ],
+  "tags": {
+    "en": [
+      "venstar",
+      "colortouch",
+      "explorer",
+      "thermostat",
+      "hvac",
+      "climate",
+      "local",
+      "t7900",
+      "t8850",
+      "t8900",
+      "sensor",
+      "humidity",
+      "iaq"
+    ]
+  },
   "brandColor": "#005A9C",
   "permissions": [],
   "images": {

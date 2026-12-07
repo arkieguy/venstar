@@ -4,6 +4,7 @@ concepts_brief.md
 *.md
 .git/
 .gitignore
+.agents/
 .vscode/
 .env
 *.log

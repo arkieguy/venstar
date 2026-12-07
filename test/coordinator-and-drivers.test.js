@@ -17,6 +17,8 @@ const ThermostatDriver = require('../drivers/thermostat/driver');
 const ThermostatDevice = require('../drivers/thermostat/device');
 const SensorDriver = require('../drivers/sensor/driver');
 const SensorDevice = require('../drivers/sensor/device');
+const { VenstarCoordinator, BACKOFF_STEPS_MS, OFFLINE_FAILURE_THRESHOLD } = require('../lib/venstar-coordinator');
+const { VenstarNetworkError } = require('../lib/errors');
 const { MockVenstarServer } = require('./mock-venstar-server');
 
 function wait(ms) {
@@ -363,6 +365,183 @@ test('Multi-capability batch precedence handles off -> heat + target_temperature
   });
   assert.equal(server.state.info.mode, 1);
   assert.equal(server.state.info.heattemp, 70);
+
+  await thermoDevice.onDeleted();
+});
+
+test('VenstarCoordinator bumps writeEpoch synchronously to suppress stale in-flight polls and keeps polling after backoff cancellation', async () => {
+  let releaseStalePoll;
+  let infoCalls = 0;
+  let postCalls = 0;
+
+  const stubClient = {
+    getRoot: async () => ({ api_ver: 9, type: 'residential', model: 'COLORTOUCH', firmware: '6.10' }),
+    getInfo: async () => {
+      infoCalls += 1;
+      if (infoCalls === 1) {
+        // First call is the slow in-flight poll returning stale heat=68
+        await new Promise((resolve) => { releaseStalePoll = resolve; });
+        return { mode: 1, fan: 0, tempunits: 0, heattemp: 68, cooltemp: 74, availablemodes: 0, away: 0 };
+      }
+      // Confirmation poll after write returns updated heat=72
+      return { mode: 1, fan: 0, tempunits: 0, heattemp: 72, cooltemp: 74, availablemodes: 0, away: 0 };
+    },
+    getSensors: async () => ({ sensors: [] }),
+    postControl: async () => {
+      postCalls += 1;
+      return { success: true };
+    },
+    postSettings: async () => ({ success: true }),
+    destroy: () => {},
+    getConfig: () => ({}),
+    updateConfig: () => {},
+  };
+
+  const coord = new VenstarCoordinator('test:1', {
+    client: stubClient,
+    pollIntervalMs: 15000,
+  });
+
+  const emittedHeatTemps = [];
+  coord.on('info', ({ info }) => emittedHeatTemps.push(info.heattemp));
+
+  // Start an in-flight fast poll
+  const stalePollPromise = coord.enqueue('low', () => coord._executeFastPoll({ includeSlow: false }));
+  await waitFor(() => typeof releaseStalePoll === 'function');
+
+  // Queue a user write while the fast poll is still in flight; _writeEpoch increments synchronously
+  const writePromise = coord.writeControl(() => ({
+    payload: { mode: 1, fan: 0, heattemp: 72, cooltemp: 74 },
+    isSetpointEdit: true,
+    targetModeStr: 'heat',
+  }));
+
+  // Now let the stale poll finish; it must NOT emit stale heat=68
+  releaseStalePoll();
+  await stalePollPromise;
+  await writePromise;
+
+  assert.equal(postCalls, 1);
+  assert.deepEqual(emittedHeatTemps, [72]);
+  coord.stop();
+
+  // Verify backoff threshold (>= 3 failures) and timer rescheduling on failed refresh / write during backoff
+  let failNetwork = true;
+  const flakyClient = {
+    getRoot: async () => {
+      if (failNetwork) throw new VenstarNetworkError('offline');
+      return { api_ver: 9, type: 'residential', model: 'COLORTOUCH', firmware: '6.10' };
+    },
+    getInfo: async () => {
+      if (failNetwork) throw new VenstarNetworkError('offline');
+      return { mode: 1, fan: 0, tempunits: 0, heattemp: 70, cooltemp: 74, availablemodes: 0, away: 0 };
+    },
+    getSensors: async () => ({ sensors: [] }),
+    postSettings: async () => {
+      if (failNetwork) throw new VenstarNetworkError('offline');
+      return { success: true };
+    },
+    destroy: () => {},
+    getConfig: () => ({}),
+    updateConfig: () => {},
+  };
+
+  const backoffCoord = new VenstarCoordinator('test:backoff', {
+    client: flakyClient,
+    pollIntervalMs: 15000,
+  });
+
+  // Failure 1 & 2: stays available, keeps normal pollIntervalMs (15000)
+  await assert.rejects(() => backoffCoord.refreshNow({ includeSlow: false }), VenstarNetworkError);
+  assert.equal(backoffCoord.available, true);
+  assert.equal(backoffCoord._getNextPollDelayMs(), 15000);
+  assert.ok(backoffCoord._fastTimer, 'fast timer must stay scheduled after failed refreshNow');
+
+  await assert.rejects(() => backoffCoord.refreshNow({ includeSlow: false }), VenstarNetworkError);
+  assert.equal(backoffCoord.available, true);
+  assert.equal(backoffCoord._getNextPollDelayMs(), 15000);
+
+  // Failure 3 (OFFLINE_FAILURE_THRESHOLD): becomes unavailable and starts at BACKOFF_STEPS_MS[0] (30000)
+  assert.equal(OFFLINE_FAILURE_THRESHOLD, 3);
+  await assert.rejects(() => backoffCoord.refreshNow({ includeSlow: false }), VenstarNetworkError);
+  assert.equal(backoffCoord.available, false);
+  assert.equal(backoffCoord._getNextPollDelayMs(), BACKOFF_STEPS_MS[0]);
+  assert.ok(backoffCoord._fastTimer, 'backoff timer must be scheduled');
+
+  // Calling writeSettings during backoff cancels old timer and reschedules backoff timer in finally even on failure
+  await assert.rejects(() => backoffCoord.writeSettings({ schedule: 1 }), VenstarNetworkError);
+  assert.equal(backoffCoord._getNextPollDelayMs(), BACKOFF_STEPS_MS[1]);
+  assert.ok(backoffCoord._fastTimer, 'polling must not halt after failed writeSettings during backoff');
+
+  // Recovering via writeSettings resets failures and keeps normal poll timer running
+  failNetwork = false;
+  await backoffCoord.writeSettings({ schedule: 1 });
+  assert.equal(backoffCoord.available, true);
+  assert.equal(backoffCoord._getNextPollDelayMs(), 15000);
+  assert.ok(backoffCoord._fastTimer, 'polling must continue after successful writeSettings recovery');
+
+  backoffCoord.stop();
+});
+
+test('Single-mode thermostat clamps hardware min/max, persists store runtime cache, and sensor pairing returns [] when all sensors are paired', async (t) => {
+  const server = new MockVenstarServer({ profile: 'T7900' });
+  // Heat-only firmware without cooltemp field
+  server.state.info.availablemodes = 2;
+  server.state.info.mode = 1;
+  server.state.info.heattemp = 68;
+  server.state.info.heattempmin = 45;
+  server.state.info.heattempmax = 80;
+  delete server.state.info.cooltemp;
+
+  const port = await server.start();
+  t.after(() => server.stop());
+
+  const homey = createMockHomey();
+  const app = new VenstarApp(homey);
+  await app.onInit();
+  t.after(() => app.onUninit());
+
+  const thermoDriver = new ThermostatDriver(homey, { discoveryStrategyId: 'venstar-ecp' });
+  const pairSession = new MockPairSession();
+  await thermoDriver.onPair(pairSession);
+  await pairSession.emit('probe_connection', { host: '127.0.0.1', protocol: 'http', port });
+  const desc = await pairSession.emit('create_device_descriptor', {});
+
+  assert.equal(desc.store.lastKnownTempUnits, 0);
+  assert.equal(desc.store.lastRawHeatTemp, 68);
+  assert.equal(desc.store.lastRawCoolTemp, null);
+  assert.equal(desc.store.lastSetpointDelta, 3);
+
+  const thermoDevice = new ThermostatDevice(homey, desc);
+  thermoDriver.addDeviceInstance(thermoDevice);
+  await thermoDevice.onInit();
+  await thermoDevice.refreshNow({ includeSlow: false });
+
+  // Attempt to set 35°C (95°F) on Heat-only unit with heattempmax=80°F -> clamped to 80°F
+  await thermoDevice.triggerCapabilityListener('target_temperature', 35);
+  assert.equal(server.state.info.heattemp, 80);
+  await waitFor(() => thermoDevice.getStoreValue('lastRawHeatTemp') === 80);
+  assert.equal(thermoDevice.getStoreValue('lastRawHeatTemp'), 80);
+
+  // Localized Insights titles populated from locales/en.json
+  const heatLog = homey.insights._logs.get(`venstar_${thermoDevice._parentId.replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 16)}_daily_heat_min`);
+  assert.ok(heatLog);
+  assert.match(heatLog.options.title.en, /Daily Heating Runtime$/);
+
+  // Pair all external sensors -> next onPairListDevices returns [] (not an error)
+  const sensorDriver = new SensorDriver(homey);
+  const initialSensors = await sensorDriver.onPairListDevices();
+  assert.equal(initialSensors.length, 2);
+  for (const s of initialSensors) {
+    sensorDriver.addDeviceInstance(new SensorDevice(homey, s));
+  }
+  const afterAllPaired = await sensorDriver.onPairListDevices();
+  assert.deepEqual(afterAllPaired, []);
+
+  // When zero external sensors exist on thermostat at all -> throws localized error
+  server.state.sensors.sensors = [{ name: 'Thermostat', temp: 71, hum: 45 }];
+  await thermoDevice.refreshNow({ includeSlow: false });
+  await assert.rejects(() => sensorDriver.onPairListDevices(), /No unpaired external Venstar sensors/i);
 
   await thermoDevice.onDeleted();
 });
