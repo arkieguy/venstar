@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Cool setpoint changed"
+  },
+  "tokens": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": {
+        "en": "Cool Setpoint"
+      },
+      "example": 23.5
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=target_temperature.cool"
+    }
+  ]
+}

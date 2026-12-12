@@ -138,10 +138,18 @@ test('End-to-end T7900 pairing, late-binding SensorDevice boot order, dual-setpo
   assert.equal(unpairedSensors.length, 1);
   assert.equal(unpairedSensors[0].name, 'Living Room — Outdoor');
 
-  // 5. Dual-setpoint heat edit encroaching on cool pushes cool up automatically
+  // 5. Dual-setpoint heat edit encroaching on cool pushes cool up automatically and fires heat/cool setpoint triggers
+  const heatTrigger = homey.flow.getDeviceTriggerCard('heat_setpoint_changed');
+  const coolTrigger = homey.flow.getDeviceTriggerCard('cool_setpoint_changed');
+  assert.equal(heatTrigger.triggered.length, 0);
+  assert.equal(coolTrigger.triggered.length, 0);
+
   await thermoDevice.triggerCapabilityListener('target_temperature.heat', 22.5); // 73°F -> pushes cool to 76°F
   assert.equal(server.state.info.heattemp, 73);
   assert.equal(server.state.info.cooltemp, 76);
+  await waitFor(() => heatTrigger.triggered.length === 1 && coolTrigger.triggered.length === 1);
+  assert.equal(heatTrigger.triggered[0].tokens.temperature, 23); // 73°F -> 23.0°C
+  assert.equal(coolTrigger.triggered[0].tokens.temperature, 24.5); // 76°F -> 24.5°C
 
   // Verify target_humidity 0..1 fractional slider <-> Venstar 0..100 integer % conversion
   assert.equal(thermoDevice.getCapabilityValue('target_humidity.humidify'), 0.4);

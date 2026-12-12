@@ -11,7 +11,7 @@ The system separates Homey presentation (`app.js` and `drivers/`) from zero-depe
 
 ## Local Interface & Invariants
 
-- `[app.js:VenstarApp]` — `Homey.App` entry point initializing `this.registry = new VenstarCoordinatorRegistry(this.homey)` synchronously in `onInit()`, caching 14 device trigger cards (`DEVICE_TRIGGER_IDS`), registering 13 Flow condition listeners and 8 Flow action listeners, and calling `this.registry.destroyAll()` in `onUninit()`.
+- `[app.js:VenstarApp]` — `Homey.App` entry point initializing `this.registry = new VenstarCoordinatorRegistry(this.homey)` synchronously in `onInit()`, caching 16 device trigger cards (`DEVICE_TRIGGER_IDS`), registering 13 Flow condition listeners and 8 Flow action listeners, and calling `this.registry.destroyAll()` in `onUninit()`.
 - `[app.js:VenstarApp.triggerDeviceFlow]` — Safely invokes cached device trigger cards, catching and logging failures so polling loops never abort.
 - `[app.js:VenstarApp._registerConditionCards]` / `[app.js:VenstarApp._registerActionCards]` — Coerce condition/action inputs and wrap thrown errors through `localizeError(this.homey, err)`.
 

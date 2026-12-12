@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Heat setpoint changed"
+  },
+  "tokens": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": {
+        "en": "Heat Setpoint"
+      },
+      "example": 20.5
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat&capabilities=target_temperature.heat"
+    }
+  ]
+}

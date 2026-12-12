@@ -99,6 +99,29 @@
       },
       {
         "title": {
+          "en": "Cool setpoint changed"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Cool Setpoint"
+            },
+            "example": 23.5
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=target_temperature.cool"
+          }
+        ],
+        "id": "cool_setpoint_changed"
+      },
+      {
+        "title": {
           "en": "Dehumidifier output changed"
         },
         "tokens": [
@@ -190,6 +213,29 @@
           }
         ],
         "id": "force_unocc_changed"
+      },
+      {
+        "title": {
+          "en": "Heat setpoint changed"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Heat Setpoint"
+            },
+            "example": 20.5
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat&capabilities=target_temperature.heat"
+          }
+        ],
+        "id": "heat_setpoint_changed"
       },
       {
         "title": {

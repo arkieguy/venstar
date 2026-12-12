@@ -446,11 +446,18 @@ class ThermostatDevice extends Homey.Device {
     const app = this.homey.app;
     const emitIfChanged = async (cap, cardId, buildTokens) => {
       if (!this.hasCapability(cap)) return;
-      if (nextValues[cap] !== undefined && prevValues[cap] !== undefined && prevValues[cap] !== nextValues[cap]) {
+      if (
+        nextValues[cap] !== undefined
+        && prevValues[cap] !== undefined
+        && prevValues[cap] !== null
+        && prevValues[cap] !== nextValues[cap]
+      ) {
         await app.triggerDeviceFlow(cardId, this, buildTokens(nextValues[cap]));
       }
     };
 
+    await emitIfChanged('target_temperature.heat', 'heat_setpoint_changed', (v) => ({ temperature: v }));
+    await emitIfChanged('target_temperature.cool', 'cool_setpoint_changed', (v) => ({ temperature: v }));
     await emitIfChanged('venstar_hvac_state', 'hvac_state_changed', (v) => ({ state: v }));
     await emitIfChanged('venstar_active_stage', 'active_stage_changed', (v) => ({ stage: v }));
     await emitIfChanged('venstar_fan_mode', 'fan_mode_changed', (v) => ({ mode: v }));

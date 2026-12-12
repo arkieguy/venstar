@@ -35,7 +35,7 @@
 - `[driver.js:ThermostatDriver._setupSecondaryDiscovery]` Subscribes to Homey's `venstar-thermostat-ecp` SSDP strategy `result` and per-result `addressChanged` events and forwards matches to `device.handleDiscoveryUpdate()`.
 - `[driver.js:ThermostatDriver.onPair]` / `[driver.js:ThermostatDriver.onRepair]` Opens temporary `VenstarClient` LAN HTTP/HTTPS connections (destroyed in `finally`) to probe/verify devices and updates device `store` via `applyRepairedConnection()`.
 - `[device.js:ThermostatDevice.onInit]` Registers a per-thermostat `VenstarCoordinator` in `this.homey.app.registry`, creates/loads `venstar_${shortId}_daily_heat_min` and `venstar_${shortId}_daily_cool_min` Insights logs, and starts polling.
-- `[device.js:ThermostatDevice]` Writes device capabilities, options, store values, diagnostic settings, availability state, Homey Insights entries, and 14 custom device Flow triggers via `this.homey.app.triggerDeviceFlow()`; deletes Insights logs on `onDeleted()`.
+- `[device.js:ThermostatDevice]` Writes device capabilities, options, store values, diagnostic settings, availability state, Homey Insights entries, and 16 custom device Flow triggers via `this.homey.app.triggerDeviceFlow()`; deletes Insights logs on `onDeleted()`.
 - `[pair/discover.html:btnConnect]`, `[pair/manual_ip.html:manual-form]`, `[pair/credentials.html:creds-form]`, `[repair/repair.html:repair-form]` Read/write `window.sessionStorage` (`venstar_manual_prefill`, `venstar_creds_hint`) and invoke Homey pairing/repair view navigation and `Homey.createDevice()` / `Homey.done()`.
 
 ## Verification

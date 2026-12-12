@@ -332,10 +332,12 @@ All conversions operate deterministically with zero dependency on `homey` (throw
 
 Homey SDK v3 automatically provides Flow cards for built-in system capabilities (`measure_temperature`, `target_temperature*`, `thermostat_mode` trigger/condition/action, `measure_humidity`, `measure_co2`, `measure_battery`, `alarm_battery`, `alarm_generic.*`). Custom Flow cards complement those built-ins without duplicating `thermostat_mode` conditions or generic Logic numeric thresholds, using valid comma-separated `capabilities=` AND filters and pipe `|` OR driver filters. All device triggers are invoked via `this.homey.flow.getDeviceTriggerCard(id).trigger(device, tokens, state)`.
 
-#### Triggers ("When") — 14 Custom Cards
+#### Triggers ("When") — 16 Custom Cards
 
 | Flow Card ID | Filter | Tokens | Description |
 | :--- | :--- | :--- | :--- |
+| `heat_setpoint_changed` | `driver_id=thermostat&capabilities=target_temperature.heat` | `temperature` (number) | Fires when the Heat setpoint changes |
+| `cool_setpoint_changed` | `driver_id=thermostat&capabilities=target_temperature.cool` | `temperature` (number) | Fires when the Cool setpoint changes |
 | `hvac_state_changed` | `driver_id=thermostat` | `state` (string) | Fires when HVAC operating state changes (`idle`, `heating`, `cooling`, `lockout`, `error`) |
 | `active_stage_changed` | `driver_id=thermostat&capabilities=venstar_active_stage` | `stage` (number) | Fires when active heating/cooling stage changes (`0`..`4`) |
 | `fan_mode_changed` | `driver_id=thermostat` | `mode` (string: `auto`/`on`) | Fires when fan mode changes |
@@ -477,7 +479,7 @@ Venstar/
 │   │   ├── venstar-ecp.json
 │   │   └── venstar-thermostat-ecp.json
 │   └── flow/
-│       ├── triggers/     (14 files)
+│       ├── triggers/     (16 files)
 │       ├── conditions/   (13 files)
 │       └── actions/      (8 files)
 ├── assets/
@@ -574,7 +576,7 @@ Venstar/
 
 #### 5. `Venstar/.homeycompose/flow/{triggers,conditions,actions}/*.json`
 
-*   Defines all **14 custom triggers**, **13 custom conditions**, and **8 custom actions** from the Flow Card Catalog above, with valid comma-separated `capabilities=` AND filters (`set_heat_cool_setpoints`), pipe OR driver filter (`iaq_changed`), valid `"type": "checkbox"` for `switch_to_auto`, and localized `title`/`titleFormatted` metadata.
+*   Defines all **16 custom triggers**, **13 custom conditions**, and **8 custom actions** from the Flow Card Catalog above, with valid comma-separated `capabilities=` AND filters (`set_heat_cool_setpoints`), pipe OR driver filter (`iaq_changed`), valid `"type": "checkbox"` for `switch_to_auto`, and localized `title`/`titleFormatted` metadata.
 
 #### 6. Pure Domain Modules (`Venstar/lib/{errors,digest-auth,ssdp-parser,temperature-math,capability-mapper}.js`)
 
@@ -592,7 +594,7 @@ Venstar/
 
 #### 8. `Venstar/app.js`
 
-*   `VenstarApp extends Homey.App`: Synchronously initializes `this.registry = new VenstarCoordinatorRegistry(this.homey)` in `onInit()`, registers all 13 condition and 8 action run listeners, caches all 14 device trigger cards via `this.homey.flow.getDeviceTriggerCard(id)`, and tears down via `this.registry.destroyAll()` in `onUninit()`.
+*   `VenstarApp extends Homey.App`: Synchronously initializes `this.registry = new VenstarCoordinatorRegistry(this.homey)` in `onInit()`, registers all 13 condition and 8 action run listeners, caches all 16 device trigger cards via `this.homey.flow.getDeviceTriggerCard(id)`, and tears down via `this.registry.destroyAll()` in `onUninit()`.
 
 #### 9. `Venstar/drivers/thermostat/*`
 

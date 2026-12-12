@@ -5,6 +5,8 @@ const { VenstarCoordinatorRegistry } = require('./lib/coordinator-registry');
 const { localizeError } = require('./lib/errors');
 
 const DEVICE_TRIGGER_IDS = [
+  'heat_setpoint_changed',
+  'cool_setpoint_changed',
   'hvac_state_changed',
   'active_stage_changed',
   'fan_mode_changed',
